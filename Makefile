@@ -54,7 +54,7 @@ subir: .liga.lock liga-aviso  ## sobe o JupyterLab e gera os dados na primeira v
 	@bash scripts/esperar.sh
 	@$(MAKE) --no-print-directory gerar
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$$${PORTA_JUPYTER:-9400}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9400}"
 	@echo "  Primeira vez? Continue em trilha/01_python_para_analisar/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -88,7 +88,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:$$${PORTA_JUPYTER:-9400}"
+	@echo "  http://localhost:$${PORTA_JUPYTER:-9400}"
 
 rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f=chamados/j1.py)
 	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
