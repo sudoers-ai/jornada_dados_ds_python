@@ -1,0 +1,13 @@
+# O relatório de julho não fecha
+
+**De:** Marina, do Financeiro
+
+Oi! O relatório de faturamento que vocês geram está dando um número **bem mais
+alto** do que o que a gente fechou no caixa de julho. A diferença é grande, não é
+arredondamento.
+
+Usei o mesmo arquivo de pedidos de julho que exportaram pra mim. Dá uma olhada no
+cálculo? O caixa só considera venda que **de fato entrou** — o resto (o que foi
+cancelado ou devolvido) não é faturamento.
+
+**Resolvido quando:** o faturamento de julho bate com o caixa (só os pedidos aprovados).
