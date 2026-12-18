@@ -171,7 +171,7 @@ na nota do passo a passo. Um ❌ sempre diz o que está diferente e dá uma dica
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior (`j1` a `j3`),
-🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto, estão prontos os do Júnior.
+🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`).
 
 | Comando | O que faz |
 |---|---|
