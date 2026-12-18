@@ -255,14 +255,15 @@ Aulas mais longas do Curso de Python do canal, para quem quer ir além da trilha
 **A IA que age**
 
 - [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
+- [A Revolução Silenciosa: Quando os Agentes de IA Começaram a Substituir os Humanos](https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-silenciosa-quando-os-agentes-de-ia-come%C3%A7aram-a-substituir-os-humanos-fd6c409e56b8) — artigo
+
+**Da análise à informação**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 <!-- videos:fim aprofundar -->
 
 O canal: [@TalkSudoers](https://www.youtube.com/@TalkSudoers).
-
-**📖 Artigos (opcionais, no Medium):**
-
-- [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e)
-- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d)
 
 ---
 

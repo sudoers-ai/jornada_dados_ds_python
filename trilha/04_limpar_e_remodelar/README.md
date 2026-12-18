@@ -47,13 +47,14 @@ Conferindo a etapa 4 - Limpar e remodelar (trilha/04_limpar_e_remodelar/README.m
 Travou? `make gabarito e=4`.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
 - [Python (1.18) - Manipulação de Strings](https://www.youtube.com/watch?v=mtrfnjeBCoU)
 - [Python (1.19) - Manipulação de Strings](https://www.youtube.com/watch?v=aEy_AahvQD0)
 - [Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8)
 - [Python (1.29) - Introdução, manipulação e visualização de Dados no Pandas - Parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
 <!-- videos:fim -->
 
 ## ✅ Antes de seguir

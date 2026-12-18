@@ -93,6 +93,13 @@ aprofundar:
     - dd0xaaw7bW0
 
 # Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_etapas:
+  04_limpar_e_remodelar:
+    - 70f8dc2975c6
 artigos_aprofundar:
   A IA que age:
     - 57b36771e457
+    - fd6c409e56b8
+  Da análise à informação:
+    - 30b7c5f8585e
+    - 393c8cb8298d
