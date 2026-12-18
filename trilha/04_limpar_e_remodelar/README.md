@@ -39,17 +39,23 @@ make conferir e=4
 Conferindo a etapa 4 - Limpar e remodelar (trilha/04_limpar_e_remodelar/README.md)
 
   ✅ pedidos sem duplicatas: 5.000
-  ✅ faturamento de Eletronicos: 24.828,07
+  ✅ faturamento de Eletronicos: 5.762.261,19
 
 ✅ Etapa 4 conferida. Roteiro seguinte: trilha/05_visualizar/README.md
 ```
 
 Travou? `make gabarito e=4`.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos e artigos desta etapa
 
-- [Manipulação de Strings](https://www.youtube.com/watch?v=mtrfnjeBCoU) · [parte 2](https://www.youtube.com/watch?v=aEy_AahvQD0) — para padronizar os textos
-- [Pandas — parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8) · [parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc) — seleção e transformação
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+- [Python (1.18) - Manipulação de Strings](https://www.youtube.com/watch?v=mtrfnjeBCoU)
+- [Python (1.19) - Manipulação de Strings](https://www.youtube.com/watch?v=aEy_AahvQD0)
+- [Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8)
+- [Python (1.29) - Introdução, manipulação e visualização de Dados no Pandas - Parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 

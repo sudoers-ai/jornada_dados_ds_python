@@ -61,7 +61,8 @@ for arq, texto in textos():
             erros.append("%s: link quebrado -> %s" % (arq, alvo))
 
 # 2 e 3. comandos make, etapas e chamados ----------------------------------
-alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))
 etapas_ok = {str(n) for n in range(0, 9)} | {"N"}
 chamados_ok = set(d for d in os.listdir(os.path.join(RAIZ, "cenarios"))
                   if os.path.isdir(os.path.join(RAIZ, "cenarios", d))) | {"j1", "0"}

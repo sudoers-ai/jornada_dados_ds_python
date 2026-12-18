@@ -14,3 +14,6 @@ analise/
 chamados/
 cenarios_dados/
 .cenarios.json
+
+# trava da versao instalada neste computador (a peca comum liga.mk grava)
+.liga.lock

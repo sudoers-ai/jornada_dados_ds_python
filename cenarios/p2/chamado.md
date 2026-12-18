@@ -1,6 +1,6 @@
 # O total por departamento não fecha
 
-**De:** Marina, do Financeiro
+**De:** Rafaela, da Controladoria
 
 Pedi o faturamento **por departamento**: vocês juntaram a lista de categorias com
 a tabela que diz a que departamento cada categoria pertence. Quando somei os

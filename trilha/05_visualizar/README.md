@@ -37,8 +37,8 @@ make conferir e=5
 ```text
 Conferindo a etapa 5 - Visualizar (trilha/05_visualizar/README.md)
 
-  ✅ mes de maior faturamento: 2026-07
-  ✅ faturamento desse mes: 181.674,89
+  ✅ mes de maior faturamento: 2026-05
+  ✅ faturamento desse mes: 14.778.500,63
   ✅ o arquivo respostas/faturamento_mensal.png existe
   ✅ o arquivo respostas/vendas_por_categoria.png existe
 
@@ -47,10 +47,13 @@ Conferindo a etapa 5 - Visualizar (trilha/05_visualizar/README.md)
 
 Travou? `make gabarito e=5`.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Pandas — visualização de dados](https://www.youtube.com/watch?v=DMOymoucCLc) — gráficos a partir do DataFrame
-- [Fazendo EDA no Titanic](https://www.youtube.com/watch?v=YSgRP76UBq8) — explorar com gráficos, na prática
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY) — corte rápido
+- [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
+- [Aula 09 - Fazendo EDA no Tintanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 

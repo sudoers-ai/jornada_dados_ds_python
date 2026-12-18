@@ -1,6 +1,6 @@
 # O código da IA roda, mas o número está errado
 
-**De:** Carol, da coordenação de Dados
+**De:** Bianca, de Dados & BI
 
 Pedi a um assistente de IA uma função para calcular a **taxa de aprovação** dos
 pedidos (aprovados sobre o total). O código roda sem erro e devolve um número

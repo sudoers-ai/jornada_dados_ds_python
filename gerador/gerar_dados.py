@@ -1,9 +1,21 @@
 # -*- coding: utf-8 -*-
 # ==========================================================================
-# Gerador do universo Liga Sudoers para a disciplina de Python.
+# Gerador dos dados da disciplina de Python para Ciencia de Dados.
+#
+# A partir da familia 2027.1, os dados NAO sao mais inventados aqui: eles vem
+# do MOMENTO da Liga Sudoers (universo v1, semente 42), o MESMO universo de
+# todas as disciplinas. Assim, cliente 1 e o MESMO cliente aqui, no curso de
+# Modelagem e no de Machine Learning.
+#
+#   - liga_sudoers_gen.py   o gerador canonico (copia fiel, md5 c3dfeabc...).
+#                           Entrega pessoas, produtos e pedidos.
+#   - extensao_ds_python.py  le o universo e monta a VISAO desta disciplina:
+#                           uma categoria e um valor por pedido, a forma de
+#                           pagamento, o status e a versao suja (a extensao
+#                           "sujeira"). Nao altera nenhuma linha do universo.
 #
 # Semente fixa: os dados saem IGUAIS em qualquer maquina, para a conferencia
-# ser a mesma para todos. So a biblioteca padrao do Python (nada de instalar).
+# ser a mesma para todos.
 #
 # Gera tres arquivos em dados/:
 #   clientes.csv        500 clientes (id, nome, uf, cidade, dt_cadastro, idade)
@@ -16,98 +28,19 @@
 # ==========================================================================
 import argparse
 import csv
+import hashlib
+import json
 import os
-import random
-from datetime import date, timedelta
+import sys
 
-SEMENTE = 42
-N_CLIENTES = 500
-N_PEDIDOS = 5000
-DIA_INICIO = date(2026, 3, 5)
-DIAS = 181                      # de 2026-03-05 a 2026-09-01
+_AQUI = os.path.dirname(os.path.abspath(__file__))
+if _AQUI not in sys.path:
+    sys.path.insert(0, _AQUI)
 
-UFS = ["SP", "MG", "RJ"]
-PESO_UF = [0.6, 0.25, 0.15]
-CIDADES = {
-    "SP": ["Sao Paulo", "Campinas", "Santos", "Barbosa das Pedras"],
-    "MG": ["Belo Horizonte", "Uberlandia", "Juiz de Fora"],
-    "RJ": ["Rio de Janeiro", "Niteroi", "Petropolis"],
-}
-CATEGORIAS = ["Eletronicos", "Vestuario", "Livros", "Alimentos", "Moveis",
-              "Informatica", "Beleza", "Esportes", "Brinquedos", "Ferramentas",
-              "Automotivo", "Pet"]
-FORMAS = ["pix", "cartao", "boleto"]
-PESO_FORMA = [0.45, 0.4, 0.15]
-STATUS = ["aprovado", "cancelado", "devolvido"]
-PESO_STATUS = [0.86, 0.09, 0.05]
+from liga_sudoers_gen import gerar_universo         # noqa: E402
+from extensao_ds_python import estender             # noqa: E402
 
-PRENOMES = ["Ana", "Bruno", "Carla", "Diego", "Eva", "Fabio", "Gabi", "Hugo",
-            "Ines", "Joao", "Kaue", "Lia", "Marco", "Nina", "Otto", "Paula",
-            "Rafa", "Sara", "Tiago", "Vera", "Ravi", "Thalyra", "Manza", "Aelthar"]
-SOBRENOMES = ["Souza", "Lima", "Barbosa das Pedras", "Alves", "Costa", "Dias",
-              "Freitas", "Gomes", "Henriques", "Moraes", "Nunes", "Rocha"]
-
-
-def escolher(rng, itens, pesos):
-    return rng.choices(itens, weights=pesos, k=1)[0]
-
-
-def gerar():
-    rng = random.Random(SEMENTE)
-
-    clientes = []
-    for i in range(1, N_CLIENTES + 1):
-        uf = escolher(rng, UFS, PESO_UF)
-        cidade = rng.choice(CIDADES[uf])
-        nome = "%s %s" % (rng.choice(PRENOMES), rng.choice(SOBRENOMES))
-        # cadastro entre 2025-01-01 e 2026-03-04 (antes do historico de pedidos)
-        dt = date(2025, 1, 1) + timedelta(days=rng.randint(0, 428))
-        # ~8% dos clientes sem idade cadastrada
-        idade = "" if rng.random() < 0.08 else rng.randint(18, 70)
-        clientes.append({"id_cliente": i, "nome": nome, "uf": uf,
-                         "cidade": cidade, "dt_cadastro": dt.isoformat(),
-                         "idade": idade})
-
-    pedidos = []
-    for pid in range(1, N_PEDIDOS + 1):
-        cli = rng.randint(1, N_CLIENTES)
-        d = DIA_INICIO + timedelta(days=rng.randint(0, DIAS - 1))
-        cat = rng.choice(CATEGORIAS)
-        forma = escolher(rng, FORMAS, PESO_FORMA)
-        status = escolher(rng, STATUS, PESO_STATUS)
-        # valor: base por categoria + ruido, 2 casas
-        base = 40 + CATEGORIAS.index(cat) * 18
-        valor = round(base + rng.random() * base * 1.5, 2)
-        pedidos.append({"id_pedido": pid, "id_cliente": cli,
-                        "data": d.isoformat(), "categoria": cat,
-                        "forma_pagamento": forma, "valor": valor,
-                        "status": status})
-
-    return clientes, pedidos
-
-
-def sujar(rng, pedidos):
-    """Devolve a versao suja: linhas repetidas, categoria baguncada e datas em
-    dois formatos. O id_pedido continua sendo a chave (a repetida tem o mesmo)."""
-    sujos = []
-    for p in pedidos:
-        q = dict(p)
-        # categoria: caixa e espacos trocados em ~30% das linhas
-        if rng.random() < 0.3:
-            cat = q["categoria"]
-            modo = rng.randint(0, 2)
-            cat = cat.upper() if modo == 0 else (cat.lower() if modo == 1 else cat)
-            q["categoria"] = "  " + cat + " " if rng.random() < 0.5 else cat
-        # data: ~40% em DD/MM/AAAA, o resto em AAAA-MM-DD
-        if rng.random() < 0.4:
-            a, m, dia = q["data"].split("-")
-            q["data"] = "%s/%s/%s" % (dia, m, a)
-        sujos.append(q)
-    # 120 linhas repetidas (duplicatas exatas de pedidos sorteados)
-    for _ in range(120):
-        sujos.append(dict(rng.choice(sujos[:N_PEDIDOS])))
-    rng.shuffle(sujos)
-    return sujos
+MOMENTO = "v1-padrao-2026-09"
 
 
 def escrever(caminho, linhas, campos):
@@ -123,9 +56,8 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.saida, exist_ok=True)
 
-    clientes, pedidos = gerar()
-    rng = random.Random(SEMENTE + 1)
-    brutos = sujar(rng, pedidos)
+    universo = gerar_universo()                      # semente 42, 500 / 200 / 5000
+    clientes, pedidos, brutos = estender(universo)
 
     escrever(os.path.join(args.saida, "clientes.csv"), clientes,
              ["id_cliente", "nome", "uf", "cidade", "dt_cadastro", "idade"])
@@ -134,17 +66,20 @@ def main():
     escrever(os.path.join(args.saida, "pedidos_bruto.csv"), brutos,
              ["id_pedido", "id_cliente", "data", "categoria", "forma_pagamento", "valor", "status"])
 
-    import hashlib
     manifesto = {}
     for nome in ("clientes.csv", "pedidos.csv", "pedidos_bruto.csv"):
         with open(os.path.join(args.saida, nome), "rb") as f:
             manifesto[nome] = hashlib.sha256(f.read()).hexdigest()
-    import json as _json
     with open(os.path.join(args.saida, "manifesto.json"), "w", encoding="utf-8") as f:
-        _json.dump(manifesto, f, indent=2)
+        json.dump(manifesto, f, indent=2)
 
-    print("  dados/: %d clientes, %d pedidos, %d linhas no bruto"
-          % (len(clientes), len(pedidos), len(brutos)))
+    # o momento instalado fica num arquivo a parte (o manifesto.json so tem os
+    # hashes dos tres CSV; o conferir dos chamados itera as chaves dele)
+    with open(os.path.join(args.saida, "MOMENTO.json"), "w", encoding="utf-8") as f:
+        json.dump({"momento": MOMENTO}, f, indent=2)
+
+    print("  dados/ (momento %s): %d clientes, %d pedidos, %d linhas no bruto"
+          % (MOMENTO, len(clientes), len(pedidos), len(brutos)))
 
 
 if __name__ == "__main__":

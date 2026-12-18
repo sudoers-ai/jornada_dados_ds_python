@@ -37,8 +37,8 @@ make conferir e=3
 ```text
 Conferindo a etapa 3 - Manipulacao de dados com pandas (trilha/03_pandas/README.md)
 
-  ✅ faturamento de SP: 648.531,03
-  ✅ clientes de MG: 114
+  ✅ faturamento de SP: 25.855.368,09
+  ✅ clientes de MG: 163
 
 ✅ Etapa 3 conferida. Roteiro seguinte: trilha/04_limpar_e_remodelar/README.md
 ```
@@ -46,10 +46,14 @@ Conferindo a etapa 3 - Manipulacao de dados com pandas (trilha/03_pandas/README.
 > **Cuidado com o grão:** se o número de linhas explodir depois de um `merge`, a chave
 > provavelmente repete em uma das tabelas. Conte antes de juntar.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Do *Curso de Python* do canal, a série de pandas:
-- [Pandas — introdução](https://www.youtube.com/watch?v=DMOymoucCLc) · [parte 2](https://www.youtube.com/watch?v=K6NO40vcl_k) · [parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8) · [parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+- [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
+- [Python (1.27) - Introdução, manipulação e visualização de Dados no Pandas - Parte 2](https://www.youtube.com/watch?v=K6NO40vcl_k)
+- [Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8)
+- [Python (1.29) - Introdução, manipulação e visualização de Dados no Pandas - Parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 

@@ -20,12 +20,12 @@ e faz um modelo parecer ótimo no teste e falhar na vida real.
 
 1. Abra **`06_atributos.ipynb`**.
 2. Rode as seções: o jeito errado (conta tudo) e o jeito certo (só o que tem data
-   **anterior** ao pedido), lado a lado, para o pedido `4118`.
+   **anterior** ao pedido), lado a lado, para o pedido `3667`.
 3. Faça a seção **🙋 Sua vez** e rode `conferir(6)`.
 
 ## 🙋 Sua vez
 
-Grave, para o pedido `4118`, quantos pedidos o cliente já tinha feito **antes** deste
+Grave, para o pedido `3667`, quantos pedidos o cliente já tinha feito **antes** deste
 (sem contar este nem os futuros).
 
 ## ✔️ A prova
@@ -38,7 +38,7 @@ make conferir e=6
 ```text
 Conferindo a etapa 6 - Atributos e pre-processamento (trilha/06_atributos/README.md)
 
-  ✅ pedido: 4.118
+  ✅ pedido: 3.667
   ✅ pedidos anteriores do cliente: 3
 
 ✅ Etapa 6 conferida. Roteiro seguinte: trilha/07_reproduzir/README.md
@@ -46,10 +46,16 @@ Conferindo a etapa 6 - Atributos e pre-processamento (trilha/06_atributos/README
 
 Travou? `make gabarito e=6`.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w) · [Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk) · [Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs) · [Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8)
-- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg) — por que o vazamento engana
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc) — corte rápido
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+- [Aula 12 - Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk)
+- [Aula 14 - Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs)
+- [Aula 15 - Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 

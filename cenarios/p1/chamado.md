@@ -1,6 +1,6 @@
 # O notebook leva uma hora
 
-**De:** Diego, do time de Análise
+**De:** Diego, da Engenharia de Dados
 
 Herdei um notebook que calcula, para cada pedido, a **posição dele pelo valor**:
 quantos pedidos tiveram valor maior que o dele. Com uma amostra pequena roda num

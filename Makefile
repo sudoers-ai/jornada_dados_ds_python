@@ -19,9 +19,18 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir gerar status derruba limpar logs consertar diagnostico \
+# --- familia de imagens e momento dos dados (peca comum: nao editar liga.mk) ---
+# Este curso le arquivos (nao tem banco): o "banco" do liga.mk e o servico de
+# uso unico liga-dados, que regera dados/ no restaurar-momento; e o momento
+# instalado vem do arquivo dados/MOMENTO.json.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_CMD_MOMENTO    = sed -n 's/.*"momento"[^"]*"\([^"]*\)".*/\1/p' dados/MOMENTO.json 2>/dev/null
+include liga.mk
+
+.PHONY: guarda-apagar ajuda verificar subir gerar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer rodar \
-        cenario dica cenarios notebooks testar-trilha testar-cenarios testar-docs
+        cenario dica cenarios notebooks testar-trilha testar-cenarios testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -39,13 +48,13 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab e gera os dados na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso  ## sobe o JupyterLab e gera os dados na primeira vez
+	$(DC) up -d jupyter
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@$(MAKE) --no-print-directory gerar
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$$${PORTA_JUPYTER:-9400}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9400}"
 	@echo "  Primeira vez? Continue em trilha/01_python_para_analisar/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -71,7 +80,7 @@ logs:        ## segue os logs do JupyterLab
 	$(DC) logs -f jupyter
 
 consertar:   ## recria o container (NAO apaga os dados)
-	$(DC) up -d --force-recreate
+	$(DC) up -d --force-recreate jupyter
 	@bash scripts/esperar.sh
 
 diagnostico: ## junta tudo que o instrutor precisa para te ajudar
@@ -79,7 +88,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:$$${PORTA_JUPYTER:-9400}"
+	@echo "  http://localhost:$${PORTA_JUPYTER:-9400}"
 
 rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f=chamados/j1.py)
 	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
@@ -132,5 +141,28 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
-testar-docs: ## (manutencao) confere links, comandos e notebooks da documentacao
+testar-docs: ## (manutencao) confere links, comandos, notebooks e a familia de imagens
 	@$(NO_JUPYTER) python tests/conferir_docs.py
+	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
+
+# Guarda: a prova publica apaga e refaz o seu trabalho (respostas/, analise/, chamados/ e cenarios_dados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz respostas/, analise/, chamados/ e cenarios_dados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao + docs
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_sem_solucao.py
+	@$(MAKE) --no-print-directory testar-cenarios
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@$(MAKE) --no-print-directory testar-trilha
+	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
+	@$(MAKE) --no-print-directory testar-docs

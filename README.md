@@ -55,7 +55,7 @@ qualquer máquina, a resposta certa é a mesma para todo mundo.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos começam com ele
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~5 GB de disco (a imagem da Jornada já vem com tudo pronto)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter nem pandas.** Tudo roda dentro de um container.
@@ -97,15 +97,25 @@ make --version
 make verificar
 ```
 
-### 4. Suba o ambiente
+### 4. Baixe as ferramentas e suba o ambiente
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e **gera os dados** (um instante). No
-fim, abra o JupyterLab em **http://localhost:9400**.
+`make instalar` baixa a imagem da Jornada (só na primeira vez; depois fica guardada no seu
+computador). `make subir` liga o JupyterLab e **gera os dados** (um instante). No fim, abra
+o JupyterLab em **http://localhost:9400**.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as ferramentas. Enquanto
+> você estiver no meio de um chamado, nada muda; quando quiser, feche os chamados abertos e
+> rode `make atualizar`.
 
 ### 5. Veja onde você está
 
@@ -202,20 +212,58 @@ Os dados ficam em `dados/` (gerados na primeira vez, iguais em qualquer máquina
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers que ajudam em cada etapa (opcionais; os links estão em cada
-roteiro). Em resumo:
+Cortes rápidos sobre Python, exploração e qualidade dos dados.
 
-- **Python** (tipos, estruturas, funções, laços) e a série de **pandas** — no *Curso de Python*.
-- **Feature engineering, imputação, escala e overfitting** — no curso de *Ciência de Dados e Machine Learning*.
+**Python e linguagens de programação**
+
+- [Python  Programar Virou Quase uma Conversa](https://www.youtube.com/shorts/fLYaOSMTjXg)
+- [Paradigmas de Programação  Imperativo, OO e Funcional](https://www.youtube.com/shorts/rmK3gbu-ymk)
+- [Evolução das Linguagens de Programação  De Binário a Python](https://www.youtube.com/shorts/KqLuSJtyWAw)
+- [Python vs Scala  Qual Linguagem Aprender em 2026](https://www.youtube.com/shorts/3NsRk4yxjJo)
+
+**Explorar e enxergar os dados**
+
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+
+**Dados confiáveis e reproduzíveis**
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas do Curso de Python do canal, para quem quer ir além da trilha.
+
+**Python, passo a passo**
+
+- [Python (1.10) - Comandos e funções importantes](https://www.youtube.com/watch?v=M9a9kLTjtw4)
+- [Python (1.11) - Comandos e funções importantes (parte 2)](https://www.youtube.com/watch?v=ejx9GIEYm7Y)
+- [Python (1.09) - IDE Jupyter](https://www.youtube.com/watch?v=IXY5UTl9W5s)
+- [Python (1.20) - Classes e Objetos](https://www.youtube.com/watch?v=xvpxZWWON4w)
+- [Python (1.23) - Manipulação de Arquivos](https://www.youtube.com/watch?v=gC1aINXOHoo)
+- [Python (1.24) - Exceções](https://www.youtube.com/watch?v=oDRxmSYw0Zo)
+- [Python (1.25) - Módulos e Pacotes](https://www.youtube.com/watch?v=dd0xaaw7bW0)
+
+**A IA que age**
+
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
+- [A Revolução Silenciosa: Quando os Agentes de IA Começaram a Substituir os Humanos](https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-silenciosa-quando-os-agentes-de-ia-come%C3%A7aram-a-substituir-os-humanos-fd6c409e56b8) — artigo
+
+**Da análise à informação**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+<!-- videos:fim aprofundar -->
 
 O canal: [@TalkSudoers](https://www.youtube.com/@TalkSudoers).
-
-**📖 Artigos (opcionais, no Medium):**
-
-- [A Era da Análise](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e)
-- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d)
 
 ---
 

@@ -1,0 +1,105 @@
+# videos.yml - videos e cortes do curso de Python para Ciência de Dados, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_python_para_analisar:
+    - fLYaOSMTjXg
+    - AXJEvDkK6EY
+    - O2inXBvcvrQ
+    - n_qDriajd1M
+    - 1tKtRBDBU04
+    - ef5vDFjsFkI
+    - LVdG3_aZvIk
+    - o_pZgKb33O4
+    - ep43Y_KtHiY
+  03_pandas:
+    - DMOymoucCLc
+    - K6NO40vcl_k
+    - 2H38IZA3jd8
+    - 9YFCfzlEEHc
+  04_limpar_e_remodelar:
+    - Hg0D4-jEIWA
+    - mtrfnjeBCoU
+    - aEy_AahvQD0
+    - 2H38IZA3jd8
+    - 9YFCfzlEEHc
+  05_visualizar:
+    - ewjuzvpufPY
+    - DMOymoucCLc
+    - YSgRP76UBq8
+  06_atributos:
+    - jC7NVm31doc
+    - vG9AvjKCO5w
+    - xj4fYhWtxAk
+    - pQHh4jxFTbs
+    - HVCHbuFFGH8
+    - Pixx1TFsshg
+  07_reproduzir:
+    - kWVAAT_fgEs
+    - lMcTlxLwEkA
+    - lYmb30gK3DU
+  08_codigo_da_ia:
+    - fPJu9pHw4P8
+    - xuJ1Izuq81Y
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j1:
+    - Hg0D4-jEIWA
+  j2:
+    - Hg0D4-jEIWA
+  s3:
+    - Hg0D4-jEIWA
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "Cortes rápidos sobre Python, exploração e qualidade dos dados."
+apoio:
+  Python e linguagens de programação:
+    - fLYaOSMTjXg
+    - rmK3gbu-ymk
+    - KqLuSJtyWAw
+    - 3NsRk4yxjJo
+  Explorar e enxergar os dados:
+    - lvsWUj6fK7Y
+    - rF3FS_5lBWg
+    - ewjuzvpufPY
+  Dados confiáveis e reproduzíveis:
+    - Hg0D4-jEIWA
+    - kWVAAT_fgEs
+    - jC7NVm31doc
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas mais longas do Curso de Python do canal, para quem quer ir além da trilha."
+aprofundar:
+  Python, passo a passo:
+    - M9a9kLTjtw4
+    - ejx9GIEYm7Y
+    - IXY5UTl9W5s
+    - xvpxZWWON4w
+    - gC1aINXOHoo
+    - oDRxmSYw0Zo
+    - dd0xaaw7bW0
+
+# Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_etapas:
+  04_limpar_e_remodelar:
+    - 70f8dc2975c6
+artigos_aprofundar:
+  A IA que age:
+    - 57b36771e457
+    - fd6c409e56b8
+  Da análise à informação:
+    - 30b7c5f8585e
+    - 393c8cb8298d

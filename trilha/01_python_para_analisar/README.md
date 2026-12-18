@@ -40,19 +40,32 @@ make conferir e=1
 Conferindo a etapa 1 - Python para analisar (trilha/01_python_para_analisar/README.md)
 
   ✅ numero de pedidos: 5.000
-  ✅ valor total dos aprovados: 1.045.456,86
+  ✅ valor total dos aprovados: 81.261.010,05
 
 ✅ Etapa 1 conferida. Roteiro seguinte: trilha/02_numpy/README.md
 ```
 
+> **Qual regra?** Faturamento aqui é só o que **entrou de fato**: os pedidos com status
+> `aprovado`. O status, nesta disciplina, é `aprovado`, `cancelado` ou `devolvido`. A loja
+> vendeu, no **bruto** (todos os pedidos), R$ 95.192.779,05; os aprovados somam os
+> R$ 81.261.010,05 acima.
+
 Saiu um ❌? O texto diz o que está diferente e dá uma dica. Corrija no notebook, rode a
 célula de novo e confira outra vez. Travou de vez? `make gabarito e=1` grava a resposta pronta.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-Do *Curso de Python* do canal:
-- [Tipos de dados](https://www.youtube.com/watch?v=AXJEvDkK6EY) · [Listas, tuplas, sets e dicionários](https://www.youtube.com/watch?v=O2inXBvcvrQ)
-- [Funções](https://www.youtube.com/watch?v=n_qDriajd1M) · [Condicionais](https://www.youtube.com/watch?v=1tKtRBDBU04) · [Laços e repetições](https://www.youtube.com/watch?v=ef5vDFjsFkI)
+- [Python  Programar Virou Quase uma Conversa](https://www.youtube.com/shorts/fLYaOSMTjXg) — corte rápido
+- [Python (1.12) - Tipos de dados](https://www.youtube.com/watch?v=AXJEvDkK6EY)
+- [Python (1,14) - Listas, tuplas, sets e dicionários](https://www.youtube.com/watch?v=O2inXBvcvrQ)
+- [Python (1.15) - Funções](https://www.youtube.com/watch?v=n_qDriajd1M)
+- [Python (1.21) - Instruções e condicionais](https://www.youtube.com/watch?v=1tKtRBDBU04)
+- [Python (1.22) - Laços e repetições](https://www.youtube.com/watch?v=ef5vDFjsFkI)
+- [Python (1.13) - Operadores](https://www.youtube.com/watch?v=LVdG3_aZvIk)
+- [Python (1.16) - Funções parte 2](https://www.youtube.com/watch?v=o_pZgKb33O4)
+- [Python (1.17) Funções - parte 3](https://www.youtube.com/watch?v=ep43Y_KtHiY)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 
