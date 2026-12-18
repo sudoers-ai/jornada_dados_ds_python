@@ -1,0 +1,65 @@
+=== md
+# Etapa 5 — Visualizar
+
+> **Trilha:** 1 · 2 · 3 · 4 · **5** · 6 · 7 · 8 — roteiro: `trilha/05_visualizar/README.md`
+
+Um gráfico só é honesto se usa a **agregação certa**. Aqui você faz dois gráficos
+com Matplotlib e Seaborn e os salva em `respostas/`, e grava o número que está
+por trás de um deles.
+=== code
+import os
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from liga import pedidos as carregar_pedidos, responder, conferir
+from liga.dados import RAIZ
+
+apr = carregar_pedidos()
+apr = apr[apr["status"] == "aprovado"].copy()
+apr["mes"] = apr["data"].dt.strftime("%Y-%m")
+os.makedirs(os.path.join(RAIZ, "respostas"), exist_ok=True)
+=== md
+## Faturamento por mês
+
+Agrupe por mês e some. O gráfico de barras mostra a evolução:
+=== code
+fm = apr.groupby("mes")["valor"].sum()
+fig, ax = plt.subplots()
+fm.plot(kind="bar", ax=ax)
+ax.set_title("Faturamento mensal (aprovados)")
+ax.set_ylabel("R$")
+fig.tight_layout()
+fig.savefig(os.path.join(RAIZ, "respostas", "faturamento_mensal.png"))
+fm.round(2)
+=== md
+## Faturamento por categoria
+
+Com o Seaborn, um gráfico de barras horizontais por categoria:
+=== code
+fc = apr.groupby("categoria")["valor"].sum().sort_values()
+fig, ax = plt.subplots()
+sns.barplot(x=fc.values, y=fc.index, ax=ax)
+ax.set_title("Faturamento por categoria (aprovados)")
+ax.set_xlabel("R$")
+fig.tight_layout()
+fig.savefig(os.path.join(RAIZ, "respostas", "vendas_por_categoria.png"))
+fc.round(2)
+=== md
+## 🙋 Sua vez
+
+Qual foi o **mês de maior faturamento** e **quanto** ele faturou? Grave os dois
+(o valor arredondado a 2 casas). Os dois gráficos acima precisam estar salvos em
+`respostas/`.
+=== code
+mes_maior_faturamento = str(fm.idxmax())
+faturamento_do_mes = round(float(fm.max()), 2)
+
+responder(5, {"mes_maior_faturamento": mes_maior_faturamento, "faturamento_do_mes": faturamento_do_mes})
+=== code
+conferir(5)
+=== md
+✅ **Etapa 5 concluída.** Cada gráfico, uma agregação pensada.
+
+➡️ Continue em `06_atributos.ipynb`.

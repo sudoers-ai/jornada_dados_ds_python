@@ -1,0 +1,63 @@
+# 5️⃣ Visualizar
+
+> ⬅️ Anterior: [4. Limpar](../04_limpar_e_remodelar/README.md) · Próxima: [6. Atributos](../06_atributos/README.md) · Etapa 5 de 8
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/05_visualizar.ipynb` |
+| **Você pratica** | Matplotlib, Seaborn e a agregação certa |
+| **A prova** | `make conferir e=5` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Um gráfico engana quando usa a agregação errada. Aqui você faz dois gráficos honestos
+(faturamento por mês e por categoria), salva em `respostas/` e grava o número que está
+por trás de um deles.
+
+## ▶️ Passo a passo
+
+1. Abra **`05_visualizar.ipynb`**.
+2. Rode as seções: barras do faturamento mensal (Matplotlib) e por categoria (Seaborn).
+   Cada gráfico é salvo em `respostas/`.
+3. Faça a seção **🙋 Sua vez** e rode `conferir(5)`.
+
+## 🙋 Sua vez
+
+Qual foi o **mês de maior faturamento** e **quanto** ele faturou (2 casas)? Grave os dois.
+Os dois gráficos precisam estar salvos em `respostas/`.
+
+## ✔️ A prova
+
+<!-- rodar: shell -->
+```bash
+make conferir e=5
+```
+
+```text
+Conferindo a etapa 5 - Visualizar (trilha/05_visualizar/README.md)
+
+  ✅ mes de maior faturamento: 2026-07
+  ✅ faturamento desse mes: 181.674,89
+  ✅ o arquivo respostas/faturamento_mensal.png existe
+  ✅ o arquivo respostas/vendas_por_categoria.png existe
+
+✅ Etapa 5 conferida. Roteiro seguinte: trilha/06_atributos/README.md
+```
+
+Travou? `make gabarito e=5`.
+
+## 📺 Aulas (opcionais)
+
+- [Pandas — visualização de dados](https://www.youtube.com/watch?v=DMOymoucCLc) — gráficos a partir do DataFrame
+- [Fazendo EDA no Titanic](https://www.youtube.com/watch?v=YSgRP76UBq8) — explorar com gráficos, na prática
+
+## ✅ Antes de seguir
+
+* [ ] Sei fazer um gráfico de barras a partir de um `groupby`
+* [ ] Sei salvar um gráfico num arquivo
+* [ ] `make conferir e=5` termina com **✅ Etapa 5 conferida**
+
+---
+
+# ➡️ Continue em [trilha/06_atributos/README.md](../06_atributos/README.md)

@@ -1,0 +1,64 @@
+# 8️⃣ O código da IA
+
+> ⬅️ Anterior: [7. Reproduzir](../07_reproduzir/README.md) · [README principal](../../README.md) · Etapa 8 de 8
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/08_codigo_da_ia.ipynb` |
+| **Você pratica** | revisar e testar o código sugerido por uma IA |
+| **A prova** | `make conferir e=8` |
+| **Tempo** | 35 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Um assistente de IA sugeriu uma função para o **ticket médio**. Ela **roda**, mas o número
+sai errado: o filtro `status != "cancelado"` deixa os **devolvidos** entrarem na conta. O
+jeito de pegar isso não é "olhar e achar bonito" — é **escrever um teste** que expõe o
+defeito. Esta etapa é sobre desconfiar do código que roda.
+
+## ▶️ Passo a passo
+
+1. Abra **`08_codigo_da_ia.ipynb`**.
+2. Leia o trecho sugerido pela IA e o defeito. O notebook cria `analise/sugestao_ia.py`
+   (já corrigido) e `analise/teste_sugestao_ia.py` (um teste com um devolvido caro que
+   pega o defeito) e roda o pytest.
+3. Faça a seção **🙋 Sua vez** e rode `conferir(8)`.
+
+## 🙋 Sua vez
+
+Com a função **corrigida**, grave o **ticket médio honesto** (pedidos aprovados, 2 casas)
+sobre os dados da Liga.
+
+## ✔️ A prova
+
+<!-- rodar: shell -->
+```bash
+make conferir e=8
+```
+
+```text
+Conferindo a etapa 8 - O codigo da IA (trilha/08_codigo_da_ia/README.md)
+
+  ✅ ticket medio honesto: 241,78
+  ✅ o arquivo analise/sugestao_ia.py existe
+  ✅ o arquivo analise/teste_sugestao_ia.py existe
+
+✅ Etapa 8 conferida. Roteiro seguinte: desafios/desafios.md
+```
+
+Travou? `make gabarito e=8`.
+
+## 📺 Aulas (opcionais)
+
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8) — usar a IA para gerar código
+- [O que dá pra fazer com assistentes no dia a dia](https://www.youtube.com/watch?v=xuJ1Izuq81Y)
+
+## ✅ Antes de seguir
+
+* [ ] Sei escrever um teste que pega um defeito de lógica
+* [ ] Entendo que "o código roda" não quer dizer "o número está certo"
+* [ ] `make conferir e=8` termina com **✅ Etapa 8 conferida**
+
+---
+
+# 🏁 Trilha completa! Siga para os [desafios](../../desafios/desafios.md)

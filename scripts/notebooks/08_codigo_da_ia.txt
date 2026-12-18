@@ -1,0 +1,88 @@
+=== md
+# Etapa 8 — O código da IA
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · 6 · 7 · **8** — roteiro: `trilha/08_codigo_da_ia/README.md`
+
+Um assistente de IA sugeriu uma função para o **ticket médio** dos pedidos. Ela
+**roda**, mas o número sai errado. A sua tarefa: **achar o defeito com um teste**,
+corrigir e gravar o número honesto.
+=== code
+import os
+from liga.dados import RAIZ
+
+# o trecho que a IA sugeriu (com o defeito): fica aqui so para voce ler
+SUGESTAO_DA_IA = '''
+def ticket_medio(pedidos):
+    # "tirei o que foi cancelado"
+    validos = pedidos[pedidos["status"] != "cancelado"]
+    return round(float(validos["valor"].mean()), 2)
+'''
+print(SUGESTAO_DA_IA)
+=== md
+O defeito: `status != "cancelado"` deixa os **devolvidos** entrarem na conta. O
+ticket médio é dos pedidos **aprovados**. Um teste com um devolvido caro expõe isso.
+
+## O teste e a correção
+
+Escrevemos o módulo já **corrigido** e um teste que pega o defeito:
+=== code
+os.makedirs(os.path.join(RAIZ, "analise"), exist_ok=True)
+open(os.path.join(RAIZ, "analise", "__init__.py"), "w").close()
+
+SUGESTAO = '''# -*- coding: utf-8 -*-
+"""Trecho sugerido pela IA, ja CORRIGIDO: o ticket medio e dos APROVADOS."""
+
+
+def ticket_medio(pedidos):
+    aprovados = pedidos[pedidos["status"] == "aprovado"]
+    return round(float(aprovados["valor"].mean()), 2)
+'''
+with open(os.path.join(RAIZ, "analise", "sugestao_ia.py"), "w", encoding="utf-8") as f:
+    f.write(SUGESTAO)
+
+TESTE = '''# -*- coding: utf-8 -*-
+import pandas as pd
+from analise.sugestao_ia import ticket_medio
+
+
+def _amostra():
+    return pd.DataFrame([
+        {"valor": 100.0, "status": "aprovado"},
+        {"valor": 200.0, "status": "aprovado"},
+        {"valor": 9000.0, "status": "devolvido"},
+        {"valor": 50.0, "status": "cancelado"},
+    ])
+
+
+def test_ignora_devolvidos_e_cancelados():
+    assert ticket_medio(_amostra()) == 150.0
+'''
+with open(os.path.join(RAIZ, "analise", "teste_sugestao_ia.py"), "w", encoding="utf-8") as f:
+    f.write(TESTE)
+print("analise/sugestao_ia.py e analise/teste_sugestao_ia.py criados")
+=== code
+# roda o teste: ele passa com a funcao corrigida
+import subprocess
+print(subprocess.run(["python", "-m", "pytest", "-q", os.path.join(RAIZ, "analise", "teste_sugestao_ia.py")],
+                     cwd=RAIZ, capture_output=True, text=True).stdout)
+=== md
+## 🙋 Sua vez
+
+Com a função **corrigida**, grave o **ticket médio honesto** (pedidos aprovados,
+arredondado a 2 casas) sobre os dados da Liga.
+=== code
+from liga import pedidos as carregar_pedidos, responder, conferir
+from analise.sugestao_ia import ticket_medio
+
+ticket = ticket_medio(carregar_pedidos())
+responder(8, {"ticket_medio_honesto": ticket})
+=== code
+conferir(8)
+=== md
+✅ **Etapa 8 concluída.** O código da IA passa pela sua revisão e pelo seu teste.
+
+🏁 **Trilha completa!** Veja o seu placar com `progresso()` e siga para
+`desafios/desafios.md`.
+=== code
+from liga import progresso
+progresso()

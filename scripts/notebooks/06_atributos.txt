@@ -1,0 +1,50 @@
+=== md
+# Etapa 6 — Atributos e pré-processamento (sem vazamento)
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · **6** · 7 · 8 — roteiro: `trilha/06_atributos/README.md`
+
+Criar um atributo é fácil; criar um que **não usa informação do futuro** é o que
+separa a análise séria da enganosa. O atributo de hoje: "quantos pedidos este
+cliente já tinha feito **antes** deste pedido".
+=== code
+from liga import pedidos as carregar_pedidos, responder, conferir
+
+ped = carregar_pedidos()
+ID_ALVO = 4118
+alvo = ped[ped["id_pedido"] == ID_ALVO].iloc[0]
+alvo[["id_pedido", "id_cliente", "data"]]
+=== md
+## O jeito errado (vaza o futuro)
+
+Contar **todos** os pedidos do cliente conta também este pedido e os que vieram
+**depois** — informação que não existia na hora:
+=== code
+mesmo_cliente = ped[ped["id_cliente"] == alvo["id_cliente"]]
+errado = len(mesmo_cliente)          # conta tudo, inclusive o futuro
+errado
+=== md
+## O jeito certo (só o passado)
+
+O atributo correto conta só os pedidos do mesmo cliente com **data anterior** à
+deste pedido:
+=== code
+anteriores = ped[(ped["id_cliente"] == alvo["id_cliente"]) & (ped["data"] < alvo["data"])]
+certo = len(anteriores)
+errado, certo
+=== md
+Repare na diferença: o número "fácil" (`errado`) inclui o presente e o futuro; o
+honesto (`certo`) é bem menor. Um modelo treinado com o número errado parece ótimo
+no teste e falha na vida real.
+
+## 🙋 Sua vez
+
+Grave, para o pedido `4118`, quantos pedidos o cliente já tinha feito **antes**
+deste (sem contar este nem os futuros).
+=== code
+responder(6, {"id_pedido": ID_ALVO, "qtd_pedidos_anteriores": int(certo)})
+=== code
+conferir(6)
+=== md
+✅ **Etapa 6 concluída.** Todo atributo responde: "isto já existia naquele momento?"
+
+➡️ Continue em `07_reproduzir.ipynb`.

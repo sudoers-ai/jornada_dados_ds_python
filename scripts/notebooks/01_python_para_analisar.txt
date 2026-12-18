@@ -1,0 +1,53 @@
+=== md
+# Etapa 1 — Python para analisar
+
+> **Trilha:** **1** · 2 · 3 · 4 · 5 · 6 · 7 · 8 — roteiro: `trilha/01_python_para_analisar/README.md`
+
+Antes do pandas, o básico de Python com os dados da Liga: ler um arquivo, usar
+listas, dicionários e funções, e somar com um laço. O objetivo é você conseguir
+responder uma pergunta simples **sem** biblioteca nenhuma.
+=== code
+import csv, os
+from liga.dados import DADOS
+from liga import responder, conferir
+
+caminho = os.path.join(DADOS, "pedidos.csv")
+with open(caminho, encoding="utf-8") as f:
+    pedidos = list(csv.DictReader(f))
+
+len(pedidos), pedidos[0]
+=== md
+Cada linha é um **dicionário** (coluna → valor). Tudo que vem do CSV é **texto**:
+repare que `valor` é uma string. Para somar, converta para número.
+=== code
+# uma funcao que diz se um pedido foi aprovado
+def aprovado(p):
+    return p["status"] == "aprovado"
+
+aprovados = [p for p in pedidos if aprovado(p)]
+len(aprovados)
+=== md
+## Somando com um laço
+
+O valor total dos pedidos aprovados: percorra a lista e some.
+=== code
+total = 0.0
+for p in aprovados:
+    total += float(p["valor"])
+round(total, 2)
+=== md
+## 🙋 Sua vez
+
+Responda, **com Python puro** (sem pandas): quantos pedidos existem no arquivo e
+qual é o valor total dos **aprovados** (arredondado a 2 casas). Grave a sua resposta.
+=== code
+n_pedidos = len(pedidos)
+valor_total_aprovado = round(sum(float(p["valor"]) for p in pedidos if p["status"] == "aprovado"), 2)
+
+responder(1, {"n_pedidos": n_pedidos, "valor_total_aprovado": valor_total_aprovado})
+=== code
+conferir(1)
+=== md
+✅ **Etapa 1 concluída.** Você leu um arquivo e respondeu uma pergunta só com Python.
+
+➡️ Continue em `02_numpy.ipynb`.

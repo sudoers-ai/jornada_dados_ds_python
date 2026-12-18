@@ -1,0 +1,52 @@
+=== md
+# Etapa 3 — Manipulação de dados com pandas
+
+> **Trilha:** 1 · 2 · **3** · 4 · 5 · 6 · 7 · 8 — roteiro: `trilha/03_pandas/README.md`
+
+Agora o trabalho de verdade: **selecionar**, **agrupar** e **juntar**. A pergunta
+do negócio: quanto cada estado (UF) faturou? A UF está na tabela de **clientes**,
+e o valor na de **pedidos** — então é preciso juntar as duas.
+=== code
+from liga import pedidos as carregar_pedidos, clientes as carregar_clientes, responder, conferir
+
+ped = carregar_pedidos()
+cli = carregar_clientes()
+ped.head(3)
+=== md
+## Selecionar e filtrar
+
+Só o faturamento conta vendas aprovadas:
+=== code
+aprovados = ped[ped["status"] == "aprovado"]
+len(aprovados)
+=== md
+## Juntar (merge)
+
+Trazemos a UF de cada cliente para a linha do pedido. É um `merge` pela chave
+`id_cliente`:
+=== code
+com_uf = aprovados.merge(cli[["id_cliente", "uf"]], on="id_cliente", how="left")
+com_uf[["id_pedido", "id_cliente", "uf", "valor"]].head(3)
+=== md
+## Agrupar
+
+Faturamento por UF: agrupe por `uf` e some o `valor`.
+=== code
+faturamento = com_uf.groupby("uf")["valor"].sum().round(2)
+faturamento
+=== md
+## 🙋 Sua vez
+
+Grave o **faturamento de SP** (aprovados, arredondado a 2 casas) e **quantos
+clientes são de MG** (conte clientes, não pedidos).
+=== code
+faturamento_sp = round(float(faturamento.get("SP", 0.0)), 2)
+clientes_mg = int((cli["uf"] == "MG").sum())
+
+responder(3, {"faturamento_sp": faturamento_sp, "clientes_mg": clientes_mg})
+=== code
+conferir(3)
+=== md
+✅ **Etapa 3 concluída.** Selecionar, juntar e agrupar: o trio do pandas.
+
+➡️ Continue em `04_limpar_e_remodelar.ipynb`.

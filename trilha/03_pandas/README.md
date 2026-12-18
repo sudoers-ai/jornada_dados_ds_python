@@ -1,0 +1,63 @@
+# 3️⃣ Manipulação de dados com pandas
+
+> ⬅️ Anterior: [2. NumPy](../02_numpy/README.md) · Próxima: [4. Limpar e remodelar](../04_limpar_e_remodelar/README.md) · Etapa 3 de 8
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/03_pandas.ipynb` |
+| **Você pratica** | selecionar, filtrar, **juntar** (merge) e **agrupar** |
+| **A prova** | `make conferir e=3` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+A maior parte da análise é este trio: escolher as linhas e colunas certas, **juntar**
+tabelas pela chave e **agrupar** para resumir. A pergunta de negócio: quanto cada estado
+faturou? A UF está em `clientes` e o valor em `pedidos` — é preciso juntar as duas.
+
+## ▶️ Passo a passo
+
+1. Abra **`03_pandas.ipynb`**.
+2. Rode as seções: filtrar os aprovados, `merge` com os clientes pela chave
+   `id_cliente` e `groupby` por UF somando o valor.
+3. Faça a seção **🙋 Sua vez** e rode `conferir(3)`.
+
+## 🙋 Sua vez
+
+Grave o **faturamento de SP** (aprovados, 2 casas) e **quantos clientes são de MG**
+(conte clientes, não pedidos).
+
+## ✔️ A prova
+
+<!-- rodar: shell -->
+```bash
+make conferir e=3
+```
+
+```text
+Conferindo a etapa 3 - Manipulacao de dados com pandas (trilha/03_pandas/README.md)
+
+  ✅ faturamento de SP: 648.531,03
+  ✅ clientes de MG: 114
+
+✅ Etapa 3 conferida. Roteiro seguinte: trilha/04_limpar_e_remodelar/README.md
+```
+
+> **Cuidado com o grão:** se o número de linhas explodir depois de um `merge`, a chave
+> provavelmente repete em uma das tabelas. Conte antes de juntar.
+
+## 📺 Aulas (opcionais)
+
+Do *Curso de Python* do canal, a série de pandas:
+- [Pandas — introdução](https://www.youtube.com/watch?v=DMOymoucCLc) · [parte 2](https://www.youtube.com/watch?v=K6NO40vcl_k) · [parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8) · [parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+
+## ✅ Antes de seguir
+
+* [ ] Sei filtrar linhas com uma condição
+* [ ] Sei juntar duas tabelas com `merge` pela chave
+* [ ] Sei agrupar e somar com `groupby`
+* [ ] `make conferir e=3` termina com **✅ Etapa 3 conferida**
+
+---
+
+# ➡️ Continue em [trilha/04_limpar_e_remodelar/README.md](../04_limpar_e_remodelar/README.md)

@@ -1,0 +1,37 @@
+=== md
+# Etapa 2 — Computação numérica com NumPy
+
+> **Trilha:** 1 · **2** · 3 · 4 · 5 · 6 · 7 · 8 — roteiro: `trilha/02_numpy/README.md`
+
+A mesma conta da etapa 1, agora **sem laço**: o NumPy opera sobre o vetor inteiro
+de uma vez (isso se chama *vetorização*). Além de mais curto, é muito mais rápido.
+=== code
+import numpy as np
+from liga import pedidos as carregar_pedidos, responder, conferir
+
+ped = carregar_pedidos()
+valores = ped.loc[ped["status"] == "aprovado", "valor"].to_numpy()
+valores[:5], valores.shape
+=== md
+Com o vetor em mãos, as estatísticas saem sem percorrer nada:
+=== code
+np.sum(valores), np.mean(valores), np.std(valores)
+=== md
+> `np.std` usa, por padrão, o desvio padrão **populacional** (`ddof=0`): a
+> raiz da média dos quadrados das diferenças. É o que vamos gravar.
+
+## 🙋 Sua vez
+
+Grave o **valor médio** e o **desvio padrão** (populacional) dos pedidos aprovados,
+arredondados a 2 casas. Use NumPy, sem laço.
+=== code
+media_aprovado = round(float(np.mean(valores)), 2)
+desvio_aprovado = round(float(np.std(valores, ddof=0)), 2)
+
+responder(2, {"media_aprovado": media_aprovado, "desvio_aprovado": desvio_aprovado})
+=== code
+conferir(2)
+=== md
+✅ **Etapa 2 concluída.**
+
+➡️ Continue em `03_pandas.ipynb`.

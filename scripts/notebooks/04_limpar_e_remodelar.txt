@@ -1,0 +1,63 @@
+=== md
+# Etapa 4 — Limpar e remodelar
+
+> **Trilha:** 1 · 2 · 3 · **4** · 5 · 6 · 7 · 8 — roteiro: `trilha/04_limpar_e_remodelar/README.md`
+
+Os dados reais chegam sujos. O arquivo `pedidos_bruto.csv` tem **linhas
+repetidas**, a **categoria** veio com caixa e espaços trocados e a **data** aparece
+em dois formatos. Aqui você deixa a tabela pronta para analisar.
+=== code
+from liga import pedidos_bruto, responder, conferir
+
+bruto = pedidos_bruto()
+len(bruto), bruto["categoria"].unique()[:8]
+=== md
+## Duplicatas
+
+O mesmo `id_pedido` aparece mais de uma vez. Tire as repetidas:
+=== code
+limpo = bruto.drop_duplicates("id_pedido")
+len(bruto), len(limpo)
+=== md
+## Padronizar o texto
+
+A categoria veio como `  ELETRONICOS `, `eletronicos`, `Eletronicos`...
+Tire os espaços e padronize a caixa (cada palavra com inicial maiúscula):
+=== code
+limpo = limpo.copy()
+limpo["categoria"] = limpo["categoria"].str.strip().str.title()
+sorted(limpo["categoria"].unique())
+=== md
+## Datas em formatos diferentes
+
+Deixe tudo como data de verdade (o pandas entende os dois formatos se você deixar):
+=== code
+import pandas as pd
+limpo["data"] = pd.to_datetime(limpo["data"], format="mixed", dayfirst=True)
+limpo["data"].min(), limpo["data"].max()
+=== md
+## Remodelar: uma tabela categoria × mês
+
+Com os dados limpos, um `pivot_table` resume o faturamento aprovado por
+categoria e mês:
+=== code
+apr = limpo[limpo["status"] == "aprovado"].copy()
+apr["mes"] = apr["data"].dt.strftime("%Y-%m")
+tabela = apr.pivot_table(index="categoria", columns="mes", values="valor", aggfunc="sum", fill_value=0).round(2)
+tabela.loc["Eletronicos"]
+=== md
+## 🙋 Sua vez
+
+Depois de limpar, grave quantos pedidos existem **sem as duplicatas** e o
+**faturamento de Eletrônicos** (aprovados, arredondado a 2 casas).
+=== code
+n_sem_duplicatas = int(len(limpo))
+faturamento_eletronicos = round(float(apr.loc[apr["categoria"] == "Eletronicos", "valor"].sum()), 2)
+
+responder(4, {"n_sem_duplicatas": n_sem_duplicatas, "faturamento_eletronicos": faturamento_eletronicos})
+=== code
+conferir(4)
+=== md
+✅ **Etapa 4 concluída.** Dados limpos valem mais que dados muitos.
+
+➡️ Continue em `05_visualizar.ipynb`.

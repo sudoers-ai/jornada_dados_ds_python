@@ -1,0 +1,65 @@
+# 1️⃣ Python para analisar
+
+> ⬅️ [README principal](../../README.md) · Próxima: [2. NumPy](../02_numpy/README.md) · Etapa 1 de 8
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/01_python_para_analisar.ipynb` |
+| **Você pratica** | ler um arquivo, listas, dicionários, funções e laços |
+| **A prova** | `make conferir e=1` |
+| **Tempo** | 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Antes de qualquer biblioteca, você precisa conseguir responder uma pergunta simples
+com Python puro: abrir um arquivo, percorrer os dados e somar. É a base de tudo que vem
+depois — e é o que garante que você entende o que o pandas faz "por baixo".
+
+## ▶️ Passo a passo
+
+1. Abra **`01_python_para_analisar.ipynb`** no JupyterLab.
+2. Rode as células na ordem, lendo o texto. Você lê `dados/pedidos.csv` com o módulo
+   `csv`, filtra os aprovados com uma função e soma com um laço.
+3. Faça a seção **🙋 Sua vez** e rode a célula `conferir(1)`.
+
+## 🙋 Sua vez
+
+Responda, **só com Python** (sem pandas): quantos pedidos existem no arquivo e qual é o
+**valor total dos aprovados** (arredondado a 2 casas). Grave com `responder(1, {...})`.
+
+## ✔️ A prova
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=1
+```
+
+```text
+Conferindo a etapa 1 - Python para analisar (trilha/01_python_para_analisar/README.md)
+
+  ✅ numero de pedidos: 5.000
+  ✅ valor total dos aprovados: 1.045.456,86
+
+✅ Etapa 1 conferida. Roteiro seguinte: trilha/02_numpy/README.md
+```
+
+Saiu um ❌? O texto diz o que está diferente e dá uma dica. Corrija no notebook, rode a
+célula de novo e confira outra vez. Travou de vez? `make gabarito e=1` grava a resposta pronta.
+
+## 📺 Aulas (opcionais)
+
+Do *Curso de Python* do canal:
+- [Tipos de dados](https://www.youtube.com/watch?v=AXJEvDkK6EY) · [Listas, tuplas, sets e dicionários](https://www.youtube.com/watch?v=O2inXBvcvrQ)
+- [Funções](https://www.youtube.com/watch?v=n_qDriajd1M) · [Condicionais](https://www.youtube.com/watch?v=1tKtRBDBU04) · [Laços e repetições](https://www.youtube.com/watch?v=ef5vDFjsFkI)
+
+## ✅ Antes de seguir
+
+* [ ] Sei abrir um CSV e percorrer as linhas com um laço
+* [ ] Sei escrever uma função que filtra uma lista
+* [ ] `make conferir e=1` termina com **✅ Etapa 1 conferida**
+
+---
+
+# ➡️ Continue em [trilha/02_numpy/README.md](../02_numpy/README.md)

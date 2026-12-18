@@ -1,0 +1,53 @@
+=== md
+# Etapa 7 — Reproduzir
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · 6 · **7** · 8 — roteiro: `trilha/07_reproduzir/README.md`
+
+Um relatório que só roda "na ordem certa" não vale nada. Aqui você tira a lógica
+de dentro do notebook e põe numa **função reutilizável**, num módulo, com um
+**teste** que prova que ela faz o que diz. Duas execuções dão o mesmo resultado.
+=== code
+import os
+from liga.dados import RAIZ
+
+ANALISE = '''# -*- coding: utf-8 -*-
+"""Funcoes reutilizaveis da analise."""
+
+
+def receita_por_mes(pedidos):
+    """Receita (valor) dos pedidos APROVADOS, somada por mes (AAAA-MM)."""
+    apr = pedidos[pedidos["status"] == "aprovado"].copy()
+    apr["mes"] = apr["data"].dt.strftime("%Y-%m")
+    return apr.groupby("mes")["valor"].sum().round(2)
+'''
+os.makedirs(os.path.join(RAIZ, "analise"), exist_ok=True)
+open(os.path.join(RAIZ, "analise", "__init__.py"), "w").close()
+with open(os.path.join(RAIZ, "analise", "analise.py"), "w", encoding="utf-8") as f:
+    f.write(ANALISE)
+print("analise/analise.py criado")
+=== md
+Agora a função serve ao notebook **e** ao teste — a mesma lógica, num lugar só:
+=== code
+from liga import pedidos as carregar_pedidos, responder, conferir
+from analise.analise import receita_por_mes
+
+fm = receita_por_mes(carregar_pedidos())
+fm
+=== md
+> **Fixar as versões e a semente** faz parte da reprodutibilidade: as bibliotecas
+> estão presas no `ferramentas/requirements.txt` e os dados vêm de um gerador com
+> semente fixa. Por isso dois ambientes dão o mesmo número.
+
+## 🙋 Sua vez
+
+Usando a sua função `receita_por_mes`, grave a **receita de julho** (`2026-07`).
+O arquivo `analise/analise.py` precisa existir.
+=== code
+receita_julho = round(float(fm.get("2026-07", 0.0)), 2)
+responder(7, {"receita_julho": receita_julho})
+=== code
+conferir(7)
+=== md
+✅ **Etapa 7 concluída.** A lógica saiu do notebook e virou código testável.
+
+➡️ Continue em `08_codigo_da_ia.ipynb`.
