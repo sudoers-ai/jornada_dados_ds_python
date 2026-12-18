@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+saida/
+
+# dados gerados (o make subir recria, iguais em qualquer maquina)
+dados/
+
+# o seu trabalho e o seu progresso (ficam na sua maquina)
+respostas/
+analise/
+chamados/
+cenarios_dados/
+.cenarios.json
