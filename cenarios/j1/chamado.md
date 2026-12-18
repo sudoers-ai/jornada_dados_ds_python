@@ -11,3 +11,9 @@ cálculo? O caixa só considera venda que **de fato entrou** — o resto (o que 
 cancelado ou devolvido) não é faturamento.
 
 **Resolvido quando:** o faturamento de julho bate com o caixa (só os pedidos aprovados).
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

@@ -51,10 +51,12 @@ Conferindo a etapa 8 - O codigo da IA (trilha/08_codigo_da_ia/README.md)
 
 Travou? `make gabarito e=8`.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8) — usar a IA para gerar código
-- [O que dá pra fazer com assistentes no dia a dia](https://www.youtube.com/watch?v=xuJ1Izuq81Y)
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+- [O que dá pra fazer com OpenClaw no dia a dia? Um uso real](https://www.youtube.com/watch?v=xuJ1Izuq81Y)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 

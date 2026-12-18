@@ -212,13 +212,46 @@ Os dados ficam em `dados/` (gerados na primeira vez, iguais em qualquer máquina
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers que ajudam em cada etapa (opcionais; os links estão em cada
-roteiro). Em resumo:
+Cortes rápidos sobre Python, exploração e qualidade dos dados.
 
-- **Python** (tipos, estruturas, funções, laços) e a série de **pandas** — no *Curso de Python*.
-- **Feature engineering, imputação, escala e overfitting** — no curso de *Ciência de Dados e Machine Learning*.
+**Python e linguagens de programação**
+
+- [Python  Programar Virou Quase uma Conversa](https://www.youtube.com/shorts/fLYaOSMTjXg)
+- [Paradigmas de Programação  Imperativo, OO e Funcional](https://www.youtube.com/shorts/rmK3gbu-ymk)
+- [Evolução das Linguagens de Programação  De Binário a Python](https://www.youtube.com/shorts/KqLuSJtyWAw)
+- [Python vs Scala  Qual Linguagem Aprender em 2026](https://www.youtube.com/shorts/3NsRk4yxjJo)
+
+**Explorar e enxergar os dados**
+
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+
+**Dados confiáveis e reproduzíveis**
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas do Curso de Python do canal, para quem quer ir além da trilha.
+
+**Python, passo a passo**
+
+- [Python (1.10) - Comandos e funções importantes](https://www.youtube.com/watch?v=M9a9kLTjtw4)
+- [Python (1.11) - Comandos e funções importantes (parte 2)](https://www.youtube.com/watch?v=ejx9GIEYm7Y)
+- [Python (1.09) - IDE Jupyter](https://www.youtube.com/watch?v=IXY5UTl9W5s)
+- [Python (1.20) - Classes e Objetos](https://www.youtube.com/watch?v=xvpxZWWON4w)
+- [Python (1.23) - Manipulação de Arquivos](https://www.youtube.com/watch?v=gC1aINXOHoo)
+- [Python (1.24) - Exceções](https://www.youtube.com/watch?v=oDRxmSYw0Zo)
+- [Python (1.25) - Módulos e Pacotes](https://www.youtube.com/watch?v=dd0xaaw7bW0)
+<!-- videos:fim aprofundar -->
 
 O canal: [@TalkSudoers](https://www.youtube.com/@TalkSudoers).
 

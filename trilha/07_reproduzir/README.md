@@ -46,10 +46,13 @@ Conferindo a etapa 7 - Reproduzir (trilha/07_reproduzir/README.md)
 
 Travou? `make gabarito e=7`.
 
-## 📺 Aulas (opcionais)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA) — onde a organização do código entra
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU) — as fases de um projeto de dados
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs) — corte rápido
+- [Aula 08 - Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA)
+- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
+<!-- videos:fim -->
 
 ## ✅ Antes de seguir
 
