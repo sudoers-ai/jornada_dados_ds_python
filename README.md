@@ -1,5 +1,7 @@
 # 🐍 Liga Sudoers — Python para Ciência de Dados
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**. Aqui você aprende a **analisar dados com Python** —
 > pandas, NumPy, limpeza, visualização e reprodutibilidade — usando os pedidos da Liga
 > Sudoers.
