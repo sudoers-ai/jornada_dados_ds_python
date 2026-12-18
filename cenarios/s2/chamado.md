@@ -1,6 +1,6 @@
 # O atributo usou o que ainda não tinha acontecido
 
-**De:** Diego, do time de Análise
+**De:** Diego, da Engenharia de Dados
 
 Vamos subir amanhã um atributo novo: a **média de valor dos pedidos anteriores**
 de cada cliente, para marcar quem costuma gastar mais. Do jeito que está, para

@@ -10,7 +10,7 @@ cliente já tinha feito **antes** deste pedido".
 from liga import pedidos as carregar_pedidos, responder, conferir
 
 ped = carregar_pedidos()
-ID_ALVO = 4118
+ID_ALVO = 3667
 alvo = ped[ped["id_pedido"] == ID_ALVO].iloc[0]
 alvo[["id_pedido", "id_cliente", "data"]]
 === md
@@ -38,7 +38,7 @@ no teste e falha na vida real.
 
 ## 🙋 Sua vez
 
-Grave, para o pedido `4118`, quantos pedidos o cliente já tinha feito **antes**
+Grave, para o pedido `3667`, quantos pedidos o cliente já tinha feito **antes**
 deste (sem contar este nem os futuros).
 === code
 responder(6, {"id_pedido": ID_ALVO, "qtd_pedidos_anteriores": int(certo)})

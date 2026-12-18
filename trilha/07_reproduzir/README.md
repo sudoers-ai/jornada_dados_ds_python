@@ -20,7 +20,7 @@ o que diz. Duas execuções limpas dão o mesmo resultado.
 
 1. Abra **`07_reproduzir.ipynb`**.
 2. Rode as seções: o notebook cria `analise/analise.py` com a função `receita_por_mes` e
-   a usa. As versões das bibliotecas estão presas em `ferramentas/requirements.txt`.
+   a usa. As versões das bibliotecas vêm da imagem da família (fixada em `liga.versao`).
 3. Faça a seção **🙋 Sua vez** e rode `conferir(7)`.
 
 ## 🙋 Sua vez
@@ -38,7 +38,7 @@ make conferir e=7
 ```text
 Conferindo a etapa 7 - Reproduzir (trilha/07_reproduzir/README.md)
 
-  ✅ receita de julho: 181.674,89
+  ✅ receita de julho: 13.881.605,83
   ✅ o arquivo analise/analise.py existe
 
 ✅ Etapa 7 conferida. Roteiro seguinte: trilha/08_codigo_da_ia/README.md

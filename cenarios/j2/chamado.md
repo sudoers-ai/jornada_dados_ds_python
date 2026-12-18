@@ -1,6 +1,6 @@
 # A lista de clientes VIP veio com gente repetida
 
-**De:** Rafa, do time de Marketing
+**De:** Marina, do Marketing
 
 A gente vai mandar um brinde para os clientes VIP (quem fez **12 pedidos ou mais**,
 contando só os aprovados). Vocês geraram a lista, mas quando fui conferir achei

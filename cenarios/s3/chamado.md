@@ -1,6 +1,6 @@
 # A diretoria recebeu um número que um dado ruim inflou
 
-**De:** Carol, da coordenação de Dados
+**De:** Bianca, de Dados & BI
 
 O relatório de faturamento foi para a diretoria com um número **inflado**. Quando
 fui conferir o arquivo de pedidos aprovados que usamos, achei sujeira: pedidos

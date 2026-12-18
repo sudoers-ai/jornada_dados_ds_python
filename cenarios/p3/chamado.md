@@ -1,6 +1,6 @@
 # O ticket médio da diretoria não bate com o meu
 
-**De:** Rafa, do time de Marketing
+**De:** Marina, do Marketing
 
 Na reunião, a diretoria apresentou o **ticket médio** (valor médio por pedido
 aprovado) e deu um número diferente do meu. Descobri que eles tiraram a média

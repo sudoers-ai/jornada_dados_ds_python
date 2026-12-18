@@ -1,6 +1,6 @@
 # O relatório de julho não fecha
 
-**De:** Marina, do Financeiro
+**De:** Rafaela, da Controladoria
 
 Oi! O relatório de faturamento que vocês geram está dando um número **bem mais
 alto** do que o que a gente fechou no caixa de julho. A diferença é grande, não é

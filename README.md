@@ -53,7 +53,7 @@ qualquer máquina, a resposta certa é a mesma para todo mundo.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos começam com ele
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~5 GB de disco (a imagem da Jornada já vem com tudo pronto)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter nem pandas.** Tudo roda dentro de um container.
@@ -95,15 +95,25 @@ make --version
 make verificar
 ```
 
-### 4. Suba o ambiente
+### 4. Baixe as ferramentas e suba o ambiente
+
+<!-- rodar: shell -->
+```bash
+make instalar
+```
 
 <!-- rodar: shell -->
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e **gera os dados** (um instante). No
-fim, abra o JupyterLab em **http://localhost:9400**.
+`make instalar` baixa a imagem da Jornada (só na primeira vez; depois fica guardada no seu
+computador). `make subir` liga o JupyterLab e **gera os dados** (um instante). No fim, abra
+o JupyterLab em **http://localhost:9400**.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as ferramentas. Enquanto
+> você estiver no meio de um chamado, nada muda; quando quiser, feche os chamados abertos e
+> rode `make atualizar`.
 
 ### 5. Veja onde você está
 
