@@ -251,6 +251,10 @@ Aulas mais longas do Curso de Python do canal, para quem quer ir além da trilha
 - [Python (1.23) - Manipulação de Arquivos](https://www.youtube.com/watch?v=gC1aINXOHoo)
 - [Python (1.24) - Exceções](https://www.youtube.com/watch?v=oDRxmSYw0Zo)
 - [Python (1.25) - Módulos e Pacotes](https://www.youtube.com/watch?v=dd0xaaw7bW0)
+
+**A IA que age**
+
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
 <!-- videos:fim aprofundar -->
 
 O canal: [@TalkSudoers](https://www.youtube.com/@TalkSudoers).

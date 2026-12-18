@@ -49,6 +49,7 @@ Travou? `make gabarito e=4`.
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
 - [Python (1.18) - Manipulação de Strings](https://www.youtube.com/watch?v=mtrfnjeBCoU)
 - [Python (1.19) - Manipulação de Strings](https://www.youtube.com/watch?v=aEy_AahvQD0)
 - [Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8)

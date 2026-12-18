@@ -11,7 +11,9 @@ Usei o arquivo de pedidos que me passaram. Pode checar a contagem?
 **Resolvido quando:** a lista VIP tem o número certo de clientes, cada um contado uma vez só.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
 <!-- videos:fim -->

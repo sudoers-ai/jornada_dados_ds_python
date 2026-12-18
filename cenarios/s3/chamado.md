@@ -14,7 +14,9 @@ o número.
 **Resolvido quando:** o faturamento limpo bate com a referência, o número de linhas barradas está certo e você mostra o quanto o dado ruim inflava o total.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
 <!-- videos:fim -->
