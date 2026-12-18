@@ -12,7 +12,7 @@ name: jornada_dados_ds_python
 services:
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_python_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -47,7 +47,7 @@ services:
   # servico de uso unico: (re)gera os dados do momento em dados/.
   # o "make subir" nao o inicia; quem o usa e o "make restaurar-momento".
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_python_dados
     user: "${UID:-1000}:${GID:-1000}"
     environment:
