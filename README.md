@@ -1,6 +1,7 @@
 # 🐍 Liga Sudoers — Python para Ciência de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «O relatório que não dá para refazer».** Você faz a análise em Python que qualquer um roda de novo e chega no mesmo número.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_python) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Aqui você aprende a **analisar dados com Python** —
 > pandas, NumPy, limpeza, visualização e reprodutibilidade — usando os pedidos da Liga
