@@ -38,7 +38,7 @@ make conferir e=7
 ```text
 Conferindo a etapa 7 - Reproduzir (trilha/07_reproduzir/README.md)
 
-  ✅ receita de julho: 13.881.605,83
+  ✅ receita de julho: ...
   ✅ o arquivo analise/analise.py existe
 
 ✅ Etapa 7 conferida. Roteiro seguinte: trilha/08_codigo_da_ia/README.md

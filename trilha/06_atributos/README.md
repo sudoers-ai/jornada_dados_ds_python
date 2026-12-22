@@ -39,7 +39,7 @@ make conferir e=6
 Conferindo a etapa 6 - Atributos e pre-processamento (trilha/06_atributos/README.md)
 
   ✅ pedido: 3.667
-  ✅ pedidos anteriores do cliente: 3
+  ✅ pedidos anteriores do cliente: ...
 
 ✅ Etapa 6 conferida. Roteiro seguinte: trilha/07_reproduzir/README.md
 ```

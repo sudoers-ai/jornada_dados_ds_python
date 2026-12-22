@@ -37,8 +37,8 @@ make conferir e=2
 ```text
 Conferindo a etapa 2 - Computacao numerica com NumPy (trilha/02_numpy/README.md)
 
-  ✅ valor medio dos aprovados: 19.021,77
-  ✅ desvio padrao dos aprovados: 12.299,99
+  ✅ valor medio dos aprovados: ...
+  ✅ desvio padrao dos aprovados: ...
 
 ✅ Etapa 2 conferida. Roteiro seguinte: trilha/03_pandas/README.md
 ```

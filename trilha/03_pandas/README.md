@@ -37,8 +37,8 @@ make conferir e=3
 ```text
 Conferindo a etapa 3 - Manipulacao de dados com pandas (trilha/03_pandas/README.md)
 
-  ✅ faturamento de SP: 25.855.368,09
-  ✅ clientes de MG: 163
+  ✅ faturamento de SP: ...
+  ✅ clientes de MG: ...
 
 ✅ Etapa 3 conferida. Roteiro seguinte: trilha/04_limpar_e_remodelar/README.md
 ```

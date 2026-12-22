@@ -37,8 +37,8 @@ make conferir e=5
 ```text
 Conferindo a etapa 5 - Visualizar (trilha/05_visualizar/README.md)
 
-  ✅ mes de maior faturamento: 2026-05
-  ✅ faturamento desse mes: 14.778.500,63
+  ✅ mes de maior faturamento: ...
+  ✅ faturamento desse mes: ...
   ✅ o arquivo respostas/faturamento_mensal.png existe
   ✅ o arquivo respostas/vendas_por_categoria.png existe
 

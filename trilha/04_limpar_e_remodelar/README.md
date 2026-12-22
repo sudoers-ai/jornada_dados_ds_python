@@ -38,8 +38,8 @@ make conferir e=4
 ```text
 Conferindo a etapa 4 - Limpar e remodelar (trilha/04_limpar_e_remodelar/README.md)
 
-  ✅ pedidos sem duplicatas: 5.000
-  ✅ faturamento de Eletronicos: 5.762.261,19
+  ✅ pedidos sem duplicatas: ...
+  ✅ faturamento de Eletronicos: ...
 
 ✅ Etapa 4 conferida. Roteiro seguinte: trilha/05_visualizar/README.md
 ```

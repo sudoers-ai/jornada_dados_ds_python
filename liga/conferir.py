@@ -72,6 +72,20 @@ def _bate(esp, got):
     return esp == got
 
 
+def _certo_mas_texto(esp, got):
+    """O numero certo, gravado entre aspas ("1234.56", "1.234,56" ou "R$ 1.234,56")."""
+    if not isinstance(esp, (int, float)) or not isinstance(got, str):
+        return False
+    s = got.replace("R$", "").strip()
+    for t in (s, s.replace(".", "").replace(",", ".")):
+        try:
+            if _bate(esp, float(t)):
+                return True
+        except ValueError:
+            pass
+    return False
+
+
 def examinar(etapa):
     """Confere UMA etapa e devolve (linhas do relatorio, pendencias)."""
     linhas, pend = [], []
@@ -101,8 +115,8 @@ def examinar(etapa):
             ok("%s: %s" % (rotulo, _fmt(valor_esp)))
         else:
             det = ["a sua resposta: %s" % _fmt(got[chave])]
-            if isinstance(valor_esp, str):          # numero nao se mostra: a entrega e ele
-                det[0] += ", esperado: %s" % _fmt(valor_esp)
+            if _certo_mas_texto(valor_esp, got[chave]):
+                det.append("o numero foi gravado como texto")
             if (etapa, chave) in DICAS:
                 det.append("dica: " + DICAS[(etapa, chave)])
             erro("%s: diferente do esperado" % rotulo, *det)
