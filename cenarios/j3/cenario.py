@@ -58,6 +58,6 @@ def conferir(aberto_em):
     if abs(float(total) - esperado_total) <= 0.02:
         r.append((True, "o total do mes continua R$ %.2f (preencher com 0 nao muda a soma)" % esperado_total))
     else:
-        r.append((False, "o total do mes mudou para R$ %.2f; tem que continuar R$ %.2f"
-                         % (float(total), esperado_total)))
+        r.append((False, "o total do mês ficou em R$ %.2f e não bate: preencher os dias sem venda "
+                         "com 0 não muda a soma" % float(total)))
     return r

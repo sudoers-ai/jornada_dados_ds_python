@@ -54,5 +54,5 @@ def conferir(aberto_em):
     esperado = _honesto()
     if int(n) == esperado:
         return [(True, "a lista VIP tem %d clientes, cada um contado uma vez" % esperado)]
-    return [(False, "a lista VIP veio com %d clientes; o certo, sem as linhas repetidas, "
-                   "sao %d (clientes com %d+ pedidos aprovados)" % (int(n), esperado, MINIMO))]
+    return [(False, "a lista VIP veio com %d clientes; ainda não bate com os clientes que têm "
+                   "%d+ pedidos aprovados, sem contar linha repetida" % (int(n), MINIMO))]
