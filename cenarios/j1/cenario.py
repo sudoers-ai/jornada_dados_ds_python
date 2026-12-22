@@ -51,6 +51,6 @@ def conferir(aberto_em):
     if abs(float(valor) - esperado) <= 0.02:
         r.append((True, "o faturamento de julho fecha: R$ %.2f (so os aprovados)" % esperado))
     else:
-        r.append((False, "o faturamento de julho veio R$ %.2f; o certo, so com os aprovados, "
-                         "e R$ %.2f" % (float(valor), esperado)))
+        r.append((False, "o faturamento de julho veio R$ %.2f; o total ainda não bate com o dos "
+                         "pedidos aprovados" % float(valor)))
     return r
