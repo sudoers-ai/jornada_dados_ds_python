@@ -100,7 +100,9 @@ def examinar(etapa):
         if _bate(valor_esp, got[chave]):
             ok("%s: %s" % (rotulo, _fmt(valor_esp)))
         else:
-            det = ["a sua resposta: %s, esperado: %s" % (_fmt(got[chave]), _fmt(valor_esp))]
+            det = ["a sua resposta: %s" % _fmt(got[chave])]
+            if isinstance(valor_esp, str):          # numero nao se mostra: a entrega e ele
+                det[0] += ", esperado: %s" % _fmt(valor_esp)
             if (etapa, chave) in DICAS:
                 det.append("dica: " + DICAS[(etapa, chave)])
             erro("%s: diferente do esperado" % rotulo, *det)
@@ -126,7 +128,7 @@ def conferiu(etapa, silencioso=True):
             print("%s❌ %d pendencia(s) na etapa %d.%s Corrija e confira de novo."
                   % (R, len(pend), etapa, F))
             print("   %s🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo "
-                  "resolve. Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça "
+                  "resolve. Leia o «FAQ» do curso, rode make conferir e=%d para ver o que falta e peça "
                   "ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado "
                   "ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde "
                   "com uma dica enigmática, nunca com a resposta pronta.%s" % (C, etapa, F))
