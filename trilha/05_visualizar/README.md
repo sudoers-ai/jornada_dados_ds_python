@@ -24,7 +24,7 @@ por trás de um deles.
 
 ## 🙋 Sua vez
 
-Qual foi o **mês de maior faturamento** e **quanto** ele faturou (2 casas)? Grave os dois.
+Qual foi o **mês de maior faturamento** e **quanto** ele faturou (2 casas)? Grave os dois, com o mês no formato «AAAA-MM».
 Os dois gráficos precisam estar salvos em `respostas/`.
 
 ## ✔️ A prova

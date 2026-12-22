@@ -41,12 +41,15 @@ CAMPO = {
     "receita_julho": "receita de julho", "ticket_medio_honesto": "ticket medio honesto",
 }
 DICAS = {
+    (1, "n_pedidos"): "conte todos os pedidos do arquivo, de qualquer status: confira se ficou algum filtro",
     (1, "valor_total_aprovado"): "some so os pedidos com status 'aprovado'",
+    (2, "media_aprovado"): "a media e so dos pedidos com status 'aprovado': confira o filtro antes da conta",
     (2, "desvio_aprovado"): "desvio padrao populacional: np.std(..., ddof=0)",
     (3, "clientes_mg"): "conte CLIENTES de MG, nao pedidos",
     (3, "faturamento_sp"): "junte pedidos aprovados com clientes e some o valor por UF",
     (4, "n_sem_duplicatas"): "tire as linhas repetidas por id_pedido antes de contar",
     (4, "faturamento_eletronicos"): "padronize a categoria (tire espacos e a caixa) antes de filtrar",
+    (5, "mes_maior_faturamento"): "grave o mes como texto no formato «AAAA-MM» (ano-mes)",
     (5, "faturamento_do_mes"): "agrupe por mes o valor dos aprovados e pegue o maior",
     (6, "qtd_pedidos_anteriores"): "conte so os pedidos do mesmo cliente com data ANTERIOR a este",
     (7, "receita_julho"): "a funcao receita_por_mes deve somar so os aprovados",

@@ -63,8 +63,8 @@ def carregar_conferir(certo=CERTO, dado=DADO):
     return carregar("conferir", _liga(referencia=referencia, dados=_dados(resposta=lambda etapa: dict(dado))))
 
 
-def examinar(certo, dado):
-    linhas, pend = carregar_conferir(certo, dado).examinar(1)
+def examinar(certo, dado, etapa=1):
+    linhas, pend = carregar_conferir(certo, dado).examinar(etapa)
     return "\n".join(linhas), pend
 
 
@@ -96,6 +96,26 @@ def test_texto_errado_ou_numero_errado_nao_ganha_a_explicacao():
     for dado in ("11", "abc", "", 11, None):
         texto, pend = examinar({"n_pedidos": 7321}, {"n_pedidos": dado})
         assert len(pend) == 1 and "gravado como texto" not in texto, "%r:\n%s" % (dado, texto)
+
+
+def test_contagem_e_media_erradas_ganham_dica_sem_numero():
+    for etapa, campo, certo, dado in ((1, "n_pedidos", 7321, 11), (2, "media_aprovado", 98765.43, 22.5)):
+        texto, pend = examinar({campo: certo}, {campo: dado}, etapa)
+        dicas = [l for l in texto.splitlines() if "dica:" in l]
+        assert len(pend) == 1 and len(dicas) == 1, "%s: falta a dica:\n%s" % (campo, texto)
+        assert not re.search(r"\d", dicas[0]), "%s: a dica traz numero: %s" % (campo, dicas[0])
+
+
+def test_mes_errado_diz_o_formato():
+    texto, pend = examinar({"mes_maior_faturamento": "1999-07"}, {"mes_maior_faturamento": "07/1999"}, 5)
+    assert len(pend) == 1 and "«AAAA-MM»" in texto and "1999-07" not in texto, texto
+
+
+def test_o_formato_do_mes_esta_no_roteiro_e_no_notebook():
+    for partes in (("trilha", "05_visualizar", "README.md"), ("scripts", "notebooks", "05_visualizar.txt"),
+                   ("notebooks", "05_visualizar.ipynb")):
+        with open(os.path.join(RAIZ, *partes), encoding="utf-8") as fh:
+            assert "«AAAA-MM»" in fh.read(), "%s: nao diz o formato do mes" % "/".join(partes)
 
 
 # campos em que o que aparece na amostra e a pergunta, e nao a resposta

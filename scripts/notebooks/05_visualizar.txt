@@ -49,7 +49,7 @@ fc.round(2)
 === md
 ## 🙋 Sua vez
 
-Qual foi o **mês de maior faturamento** e **quanto** ele faturou? Grave os dois
+Qual foi o **mês de maior faturamento** e **quanto** ele faturou? Grave os dois, com o mês no formato «AAAA-MM»
 (o valor arredondado a 2 casas). Os dois gráficos acima precisam estar salvos em
 `respostas/`.
 === code
