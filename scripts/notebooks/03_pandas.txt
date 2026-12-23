@@ -30,18 +30,22 @@ com_uf[["id_pedido", "id_cliente", "uf", "valor"]].head(3)
 === md
 ## Agrupar
 
-Faturamento por UF: agrupe por `uf` e some o `valor`.
+Quantos pedidos aprovados saíram de cada UF? Agrupe por `uf` e conte. O faturamento
+usa o mesmo agrupamento, com outra conta sobre outra coluna.
 === code
-faturamento = com_uf.groupby("uf")["valor"].sum().round(2)
-faturamento
+pedidos_por_uf = com_uf.groupby("uf")["id_pedido"].count()
+pedidos_por_uf
 === md
 ## 🙋 Sua vez
 
 Grave o **faturamento de SP** (aprovados, arredondado a 2 casas) e **quantos
 clientes são de MG** (conte clientes, não pedidos).
+
+Troque cada `None` da célula abaixo pela sua conta e rode a célula para gravar.
 === code
-faturamento_sp = round(float(faturamento.get("SP", 0.0)), 2)
-clientes_mg = int((cli["uf"] == "MG").sum())
+# Sua vez: agrupe e some para SP; conte os clientes de MG na tabela cli
+faturamento_sp = None  # número, arredondado a 2 casas
+clientes_mg = None     # número inteiro
 
 responder(3, {"faturamento_sp": faturamento_sp, "clientes_mg": clientes_mg})
 === code

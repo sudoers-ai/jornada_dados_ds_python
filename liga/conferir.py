@@ -89,6 +89,29 @@ def _certo_mas_texto(esp, got):
     return False
 
 
+# a etapa 8: um devolvido e um cancelado caros, que nao podem entrar na conta
+AMOSTRA_IA = [(1, 40.0, "aprovado"), (2, 60.0, "aprovado"), (3, 900.0, "devolvido"),
+              (4, 500.0, "cancelado")]
+
+
+def _ticket_do_aluno():
+    """Roda a ticket_medio de analise/sugestao_ia.py na amostra: (certo, o que houve)."""
+    import pandas as pd
+    caminho = os.path.join(RAIZ, "analise", "sugestao_ia.py")
+    modulo = {"__name__": "sugestao_ia"}
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            exec(compile(f.read(), caminho, "exec"), modulo)
+        amostra = pd.DataFrame(AMOSTRA_IA, columns=["id_pedido", "valor", "status"])
+        obtido = float(modulo["ticket_medio"](amostra))
+    except Exception as e:                            # noqa: BLE001
+        return False, "a função deu erro: %s: %s" % (type(e).__name__, e)
+    if _bate(50.0, obtido):
+        return True, ""
+    return False, ("numa amostra com um pedido devolvido e um cancelado, ela ainda conta "
+                   "pedido que não é aprovado")
+
+
 def examinar(etapa):
     """Confere UMA etapa e devolve (linhas do relatorio, pendencias)."""
     linhas, pend = [], []
@@ -106,7 +129,9 @@ def examinar(etapa):
     got = resposta(etapa)
     if not isinstance(got, dict):
         erro("a etapa %d ainda nao foi respondida" % etapa,
-             "na secao \"Sua vez\" do notebook, calcule e grave com responder(%d, ...)" % etapa)
+             "falta preencher a célula «Sua vez» de notebooks/%s.ipynb: troque cada None pela sua conta"
+             % PASTA[etapa].split("/")[1],
+             "e rode a célula, que grava com responder(%d, ...)" % etapa)
         return linhas, pend
 
     for chave, valor_esp in esp.items():
@@ -130,6 +155,14 @@ def examinar(etapa):
         else:
             erro("falta o arquivo %s" % arq,
                  "esta etapa pede que voce o crie (veja o roteiro: %s/README.md)" % PASTA[etapa])
+
+    if etapa == 8 and os.path.isfile(os.path.join(RAIZ, "analise", "sugestao_ia.py")):
+        certo, houve = _ticket_do_aluno()
+        if certo:
+            ok("a sua ticket_medio conta só os aprovados")
+        else:
+            erro("a ticket_medio de analise/sugestao_ia.py ainda não está certa", houve,
+                 "corrija o filtro na célula «Sua vez» de notebooks/08_codigo_da_ia.ipynb e rode a célula")
     return linhas, pend
 
 

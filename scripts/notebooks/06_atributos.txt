@@ -10,8 +10,8 @@ cliente já tinha feito **antes** deste pedido".
 from liga import pedidos as carregar_pedidos, responder, conferir
 
 ped = carregar_pedidos()
-ID_ALVO = 3667
-alvo = ped[ped["id_pedido"] == ID_ALVO].iloc[0]
+ID_EXEMPLO = 1500
+alvo = ped[ped["id_pedido"] == ID_EXEMPLO].iloc[0]
 alvo[["id_pedido", "id_cliente", "data"]]
 === md
 ## O jeito errado (vaza o futuro)
@@ -38,10 +38,16 @@ no teste e falha na vida real.
 
 ## 🙋 Sua vez
 
-Grave, para o pedido `3667`, quantos pedidos o cliente já tinha feito **antes**
-deste (sem contar este nem os futuros).
+Agora é com outro pedido. Grave, para o pedido `3667`, quantos pedidos o cliente já
+tinha feito **antes** deste (sem contar este nem os futuros).
+
+Faça a conta na célula abaixo, troque o `None` e rode a célula para gravar.
 === code
-responder(6, {"id_pedido": ID_ALVO, "qtd_pedidos_anteriores": int(certo)})
+# Sua vez: o atributo do pedido 3667, contando só o passado
+ID_ALVO = 3667
+qtd_pedidos_anteriores = None  # número inteiro
+
+responder(6, {"id_pedido": ID_ALVO, "qtd_pedidos_anteriores": qtd_pedidos_anteriores})
 === code
 conferir(6)
 === md

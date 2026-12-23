@@ -26,7 +26,8 @@ qualquer conta, é preciso deixar a tabela confiável — senão todo número sa
 ## 🙋 Sua vez
 
 Depois de limpar, grave quantos pedidos existem **sem as duplicatas** e o **faturamento
-de Eletrônicos** (aprovados, 2 casas).
+de Eletrônicos** (aprovados, 2 casas). No notebook, troque cada `None` da célula «Sua vez»
+pela sua conta e rode a célula.
 
 ## ✔️ A prova
 

@@ -107,8 +107,10 @@ def etapa0(estados):
     if len(achados) == ULTIMA:
         passou("os %d notebooks da trilha estao na pasta notebooks/" % ULTIMA)
     else:
-        falhou("falta(m) notebook(s) em notebooks/: etapa(s) %s (recupere: git checkout -- notebooks/)"
-               % ", ".join(str(n) for n in range(1, ULTIMA + 1) if n not in achados))
+        faltam = ["notebooks/%s.ipynb" % PASTA[n].split("/")[1]
+                  for n in range(1, ULTIMA + 1) if n not in achados]
+        falhou("falta(m) %s (recupere só o que falta, sem mexer no resto: git checkout -- %s)"
+               % (", ".join(faltam), " ".join(faltam)))
 
 
 def etapa_normal(n):

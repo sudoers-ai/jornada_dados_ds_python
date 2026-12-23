@@ -4,8 +4,8 @@
 > **Trilha:** 1 · 2 · 3 · 4 · 5 · 6 · 7 · **8** — roteiro: `trilha/08_codigo_da_ia/README.md`
 
 Um assistente de IA sugeriu uma função para o **ticket médio** dos pedidos. Ela
-**roda**, mas o número sai errado. A sua tarefa: **achar o defeito com um teste**,
-corrigir e gravar o número honesto.
+**roda**, mas o número sai errado. A sua tarefa: ver o teste **pegar o defeito**,
+corrigir a função e gravar o número honesto.
 === code
 import os
 from liga.dados import RAIZ
@@ -22,20 +22,23 @@ print(SUGESTAO_DA_IA)
 O defeito: `status != "cancelado"` deixa os **devolvidos** entrarem na conta. O
 ticket médio é dos pedidos **aprovados**. Um teste com um devolvido caro expõe isso.
 
-## O teste e a correção
+## 🙋 Sua vez: o teste e a correção
 
-Escrevemos o módulo já **corrigido** e um teste que pega o defeito:
+A célula abaixo grava o módulo com o trecho da IA e um teste com um devolvido caro.
+Rode como está e veja o teste **falhar**. Depois corrija o filtro dentro de
+`ticket_medio`, rode a célula de novo e o teste até passar.
 === code
+# Sua vez: corrija a linha do filtro dentro de ticket_medio
 os.makedirs(os.path.join(RAIZ, "analise"), exist_ok=True)
 open(os.path.join(RAIZ, "analise", "__init__.py"), "w").close()
 
 SUGESTAO = '''# -*- coding: utf-8 -*-
-"""Trecho sugerido pela IA, ja CORRIGIDO: o ticket medio e dos APROVADOS."""
+"""Trecho sugerido pela IA, para voce revisar: o ticket medio e dos APROVADOS."""
 
 
 def ticket_medio(pedidos):
-    aprovados = pedidos[pedidos["status"] == "aprovado"]
-    return round(float(aprovados["valor"].mean()), 2)
+    validos = pedidos[pedidos["status"] != "cancelado"]     # <- corrija este filtro
+    return round(float(validos["valor"].mean()), 2)
 '''
 with open(os.path.join(RAIZ, "analise", "sugestao_ia.py"), "w", encoding="utf-8") as f:
     f.write(SUGESTAO)
@@ -61,21 +64,25 @@ with open(os.path.join(RAIZ, "analise", "teste_sugestao_ia.py"), "w", encoding="
     f.write(TESTE)
 print("analise/sugestao_ia.py e analise/teste_sugestao_ia.py criados")
 === code
-# roda o teste: ele passa com a funcao corrigida
+# roda o teste: ele falha com o defeito e passa quando o filtro estiver certo
 import subprocess
 print(subprocess.run(["python", "-m", "pytest", "-q", os.path.join(RAIZ, "analise", "teste_sugestao_ia.py")],
                      cwd=RAIZ, capture_output=True, text=True).stdout)
 === md
-## 🙋 Sua vez
+## 🙋 Sua vez: o número honesto
 
-Com a função **corrigida**, grave o **ticket médio honesto** (pedidos aprovados,
-arredondado a 2 casas) sobre os dados da Liga.
+Com o teste passando, grave o **ticket médio honesto** (pedidos aprovados,
+arredondado a 2 casas) sobre os dados da Liga. Troque o `None` e rode a célula.
 === code
+# Sua vez: use a sua função corrigida sobre os pedidos da Liga
+import importlib
+import analise.sugestao_ia
 from liga import pedidos as carregar_pedidos, responder, conferir
-from analise.sugestao_ia import ticket_medio
 
-ticket = ticket_medio(carregar_pedidos())
-responder(8, {"ticket_medio_honesto": ticket})
+ticket_medio = importlib.reload(analise.sugestao_ia).ticket_medio   # pega a sua correção
+ticket_medio_honesto = None  # número, arredondado a 2 casas
+
+responder(8, {"ticket_medio_honesto": ticket_medio_honesto})
 === code
 conferir(8)
 === md

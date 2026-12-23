@@ -61,14 +61,35 @@ def _ler_respostas():
         return {}
 
 
+def _valor_simples(v):
+    """Numeros do NumPy (e do pandas) viram numero comum; o resto fica como veio."""
+    if getattr(v, "ndim", None) == 0 and hasattr(v, "item"):
+        return v.item()
+    return v
+
+
 def responder(etapa, valor):
-    """Grava a SUA resposta de uma etapa (so voce grava isto; a conferencia le)."""
+    """Grava a SUA resposta de uma etapa (so voce grava isto; a conferencia le).
+
+    Com um campo ainda em None, nada e gravado: o que voce ja tinha fica como estava."""
+    faltam = [k for k, v in valor.items() if v is None]
+    if faltam:
+        print("⬜ Falta preencher na célula «Sua vez»: %s. Nada foi gravado." % ", ".join(faltam))
+        return
+    valor = {k: _valor_simples(v) for k, v in valor.items()}
+    errados = ["%s (veio %s)" % (k, type(v).__name__) for k, v in valor.items()
+               if not isinstance(v, (int, float, str))]
+    if errados:
+        print("⬜ Cada resposta tem de ser um número ou um texto: %s. Nada foi gravado." % ", ".join(errados))
+        return
     tudo = _ler_respostas()
     tudo[str(etapa)] = valor
+    # o texto fica pronto antes e o arquivo e trocado de uma vez: nada se perde no meio
+    texto = json.dumps(tudo, ensure_ascii=False, indent=2) + "\n"
     os.makedirs(os.path.dirname(RESPOSTAS), exist_ok=True)
-    with open(RESPOSTAS, "w", encoding="utf-8") as f:
-        json.dump(tudo, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    with open(RESPOSTAS + ".tmp", "w", encoding="utf-8") as f:
+        f.write(texto)
+    os.replace(RESPOSTAS + ".tmp", RESPOSTAS)
     print("%s✅ Resposta da etapa %s gravada.%s Confira com: make conferir e=%s"
           % (V, etapa, F, etapa))
 

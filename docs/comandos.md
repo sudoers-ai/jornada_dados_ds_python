@@ -41,6 +41,6 @@ Todo `make` e o que ele faz. Rode-os na pasta do repositório.
 | Comando | O que faz |
 |---|---|
 | `make notebooks` | gera os notebooks a partir de `scripts/notebooks/*.txt` |
-| `make testar-trilha` | executa todos os notebooks e confere |
+| `make testar-trilha` | roda todos os notebooks como vêm e confere que as etapas reprovam |
 | `make testar-cenarios` | abre, reprova e desfaz cada chamado |
 | `make testar-docs` | confere links, comandos e notebooks da documentação |
