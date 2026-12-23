@@ -82,6 +82,10 @@ def limpar_trabalho():
 def main():
     salvar = "--salvar" in sys.argv
     celulas = solucao()
+    # o make testar-com-solucao passa --com-solucao: sem as celulas, a prova nao vale
+    if "--com-solucao" in sys.argv and not celulas:
+        print("%s❌ a solucao nao esta no clone (liga/gabarito.py sem CELULAS): nada foi conferido.%s" % (R, F))
+        return 1
     if "--notebook" in sys.argv:
         prefixo = sys.argv[sys.argv.index("--notebook") + 1:][:1]
         achados = sorted(glob.glob(os.path.join(RAIZ, "notebooks", "%s*.ipynb" % (prefixo[0] if prefixo else "?"))))

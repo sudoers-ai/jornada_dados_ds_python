@@ -19,8 +19,9 @@ import tempfile
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
+from liga import referencia                          # noqa: E402
 from liga.conferir import conferiu, TITULO          # noqa: E402
-from liga.dados import R, V, F                       # noqa: E402
+from liga.dados import R, V, F, responder            # noqa: E402
 from testar_trilha import rodar                      # noqa: E402
 
 GUARDAR = ("respostas", "analise")
@@ -46,6 +47,13 @@ def main():
                 print("  %s❌%s etapa %d (%s) passou SEM resposta" % (R, F, n, TITULO[n]))
             else:
                 print("  %s✅%s etapa %d reprova sem resposta" % (V, F, n))
+        # etapa 8: o numero certo nao basta, o codigo da IA tem de estar corrigido
+        responder(8, referencia.esperado(8))
+        if conferiu(8):
+            vazaram.append(8)
+            print("  %s❌%s etapa 8 aprova com o código da IA ainda errado" % (R, F))
+        else:
+            print("  %s✅%s etapa 8 reprova com o código da IA ainda errado" % (V, F))
     finally:
         for nome in GUARDAR:
             dst = os.path.join(RAIZ, nome)

@@ -32,7 +32,7 @@ ax.set_title("Faturamento mensal (aprovados)")
 ax.set_ylabel("R$")
 fig.tight_layout()
 fig.savefig(os.path.join(RAIZ, "respostas", "faturamento_mensal.png"))
-fm.round(2)
+fm.head(2).round(2)
 === md
 ## Faturamento por categoria
 
