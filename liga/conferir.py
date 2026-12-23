@@ -41,12 +41,15 @@ CAMPO = {
     "receita_julho": "receita de julho", "ticket_medio_honesto": "ticket medio honesto",
 }
 DICAS = {
+    (1, "n_pedidos"): "conte todos os pedidos do arquivo, de qualquer status: confira se ficou algum filtro",
     (1, "valor_total_aprovado"): "some so os pedidos com status 'aprovado'",
+    (2, "media_aprovado"): "a media e so dos pedidos com status 'aprovado': confira o filtro antes da conta",
     (2, "desvio_aprovado"): "desvio padrao populacional: np.std(..., ddof=0)",
     (3, "clientes_mg"): "conte CLIENTES de MG, nao pedidos",
     (3, "faturamento_sp"): "junte pedidos aprovados com clientes e some o valor por UF",
     (4, "n_sem_duplicatas"): "tire as linhas repetidas por id_pedido antes de contar",
     (4, "faturamento_eletronicos"): "padronize a categoria (tire espacos e a caixa) antes de filtrar",
+    (5, "mes_maior_faturamento"): "grave o mes como texto no formato «AAAA-MM» (ano-mes)",
     (5, "faturamento_do_mes"): "agrupe por mes o valor dos aprovados e pegue o maior",
     (6, "qtd_pedidos_anteriores"): "conte so os pedidos do mesmo cliente com data ANTERIOR a este",
     (7, "receita_julho"): "a funcao receita_por_mes deve somar so os aprovados",
@@ -70,6 +73,20 @@ def _bate(esp, got):
             return abs(float(esp) - float(got)) <= TOLERANCIA
         return esp == got
     return esp == got
+
+
+def _certo_mas_texto(esp, got):
+    """O numero certo, gravado entre aspas ("1234.56", "1.234,56" ou "R$ 1.234,56")."""
+    if not isinstance(esp, (int, float)) or not isinstance(got, str):
+        return False
+    s = got.replace("R$", "").strip()
+    for t in (s, s.replace(".", "").replace(",", ".")):
+        try:
+            if _bate(esp, float(t)):
+                return True
+        except ValueError:
+            pass
+    return False
 
 
 def examinar(etapa):
@@ -100,7 +117,9 @@ def examinar(etapa):
         if _bate(valor_esp, got[chave]):
             ok("%s: %s" % (rotulo, _fmt(valor_esp)))
         else:
-            det = ["a sua resposta: %s, esperado: %s" % (_fmt(got[chave]), _fmt(valor_esp))]
+            det = ["a sua resposta: %s" % _fmt(got[chave])]
+            if _certo_mas_texto(valor_esp, got[chave]):
+                det.append("o numero foi gravado como texto")
             if (etapa, chave) in DICAS:
                 det.append("dica: " + DICAS[(etapa, chave)])
             erro("%s: diferente do esperado" % rotulo, *det)
@@ -125,7 +144,11 @@ def conferiu(etapa, silencioso=True):
         if pend:
             print("%s❌ %d pendencia(s) na etapa %d.%s Corrija e confira de novo."
                   % (R, len(pend), etapa, F))
-            print("   %sTravou? 'make gabarito e=%d' grava a resposta pronta.%s" % (C, etapa, F))
+            print("   %s🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo "
+                  "resolve. Leia o «FAQ» do curso, rode make conferir e=%d para ver o que falta e peça "
+                  "ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado "
+                  "ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde "
+                  "com uma dica enigmática, nunca com a resposta pronta.%s" % (C, etapa, F))
         else:
             print("%s✅ Etapa %d conferida!%s" % (V, etapa, F))
         print()

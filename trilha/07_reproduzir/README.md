@@ -38,13 +38,13 @@ make conferir e=7
 ```text
 Conferindo a etapa 7 - Reproduzir (trilha/07_reproduzir/README.md)
 
-  ✅ receita de julho: 13.881.605,83
+  ✅ receita de julho: ...
   ✅ o arquivo analise/analise.py existe
 
 ✅ Etapa 7 conferida. Roteiro seguinte: trilha/08_codigo_da_ia/README.md
 ```
 
-Travou? `make gabarito e=7`.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa

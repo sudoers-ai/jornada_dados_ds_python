@@ -19,7 +19,7 @@ O motor fica em `liga/cenarios.py`; o estado do aluno, em `.cenarios.json` e nas
 ## As regras
 
 * **Nenhum atalho resolve.** O defeito fica num arquivo novo (em `cenarios_dados/`), que
-  nem o `make gabarito` nem o `make subir` consertam.
+  o `make subir` não conserta.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **Os dados base não mudam.** A conferência recusa se `dados/` for alterado (há um
   `manifesto.json` com os hashes): o chamado se resolve no seu código, não nos dados.

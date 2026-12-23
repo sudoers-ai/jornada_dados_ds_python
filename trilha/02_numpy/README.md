@@ -37,13 +37,13 @@ make conferir e=2
 ```text
 Conferindo a etapa 2 - Computacao numerica com NumPy (trilha/02_numpy/README.md)
 
-  ✅ valor medio dos aprovados: 19.021,77
-  ✅ desvio padrao dos aprovados: 12.299,99
+  ✅ valor medio dos aprovados: ...
+  ✅ desvio padrao dos aprovados: ...
 
 ✅ Etapa 2 conferida. Roteiro seguinte: trilha/03_pandas/README.md
 ```
 
-Travou? `make gabarito e=2`.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

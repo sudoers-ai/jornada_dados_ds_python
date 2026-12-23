@@ -24,7 +24,7 @@ por trás de um deles.
 
 ## 🙋 Sua vez
 
-Qual foi o **mês de maior faturamento** e **quanto** ele faturou (2 casas)? Grave os dois.
+Qual foi o **mês de maior faturamento** e **quanto** ele faturou (2 casas)? Grave os dois, com o mês no formato «AAAA-MM».
 Os dois gráficos precisam estar salvos em `respostas/`.
 
 ## ✔️ A prova
@@ -37,15 +37,15 @@ make conferir e=5
 ```text
 Conferindo a etapa 5 - Visualizar (trilha/05_visualizar/README.md)
 
-  ✅ mes de maior faturamento: 2026-05
-  ✅ faturamento desse mes: 14.778.500,63
+  ✅ mes de maior faturamento: ...
+  ✅ faturamento desse mes: ...
   ✅ o arquivo respostas/faturamento_mensal.png existe
   ✅ o arquivo respostas/vendas_por_categoria.png existe
 
 ✅ Etapa 5 conferida. Roteiro seguinte: trilha/06_atributos/README.md
 ```
 
-Travou? `make gabarito e=5`.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa

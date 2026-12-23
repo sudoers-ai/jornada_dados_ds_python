@@ -23,7 +23,6 @@ Todo `make` e o que ele faz. Rode-os na pasta do repositório.
 |---|---|
 | `make conferir e=N` | confere a etapa N (de 0 a 8), item por item |
 | `make progresso` | o seu placar |
-| `make gabarito e=N` | grava a resposta pronta de uma etapa |
 | `make refazer e=N` | apaga a sua resposta de uma etapa para refazer |
 | `make rodar f=arquivo.py` | roda um arquivo .py no container, como no notebook |
 

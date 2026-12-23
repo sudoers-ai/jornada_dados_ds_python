@@ -28,7 +28,7 @@ LIGA_CMD_MOMENTO    = sed -n 's/.*"momento"[^"]*"\([^"]*\)".*/\1/p' dados/MOMENT
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir gerar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito refazer rodar \
+        jupyter conferir progresso refazer rodar \
         cenario dica cenarios notebooks testar-trilha testar-cenarios testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -108,11 +108,6 @@ progresso:   ## o seu placar: o que ja esta conferido na trilha
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python -m liga.progresso
 
-gabarito:    ## grava a resposta pronta de uma etapa (make gabarito e=3)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 8)" && exit 1)
-	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.gabarito $(e)
-
 refazer:     ## apaga a sua resposta de uma etapa para refazer (make refazer e=3)
 	@test -n "$(e)" || (echo "uso: make refazer e=N" && exit 1)
 	@$(NO_JUPYTER) python -c "import json,os; p='respostas/respostas.json'; d=json.load(open(p)) if os.path.isfile(p) else {}; d.pop('$(e)',None); json.dump(d, open(p,'w'), ensure_ascii=False, indent=2)" && echo "resposta da etapa $(e) apagada."
@@ -143,6 +138,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 testar-docs: ## (manutencao) confere links, comandos, notebooks e a familia de imagens
 	@$(NO_JUPYTER) python tests/conferir_docs.py
+	@python3 tests/test_nao_mostra_esperado.py
 	@python3 checar_familia.py .
 	@$(MAKE) --no-print-directory conferir-videos
 
@@ -163,6 +159,6 @@ testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados rep
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
-	@$(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

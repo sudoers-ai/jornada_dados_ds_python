@@ -2,7 +2,7 @@
 """
 Prova publica (roda nos servidores gratuitos do GitHub): confere que, SEM
 nenhuma resposta gravada, todas as 8 etapas da trilha REPROVAM. E a garantia
-de que o repositorio publico nao traz gabarito vazado.
+de que o repositorio publico nao traz resposta vazada.
 
     make testar-sem-solucao   (etapas reprovam + chamados reprovam + testar-docs)
 
@@ -50,7 +50,7 @@ def main():
 
     print()
     if vazaram:
-        print("%s❌ %d etapa(s) passaram sem resposta (gabarito vazado?).%s" % (R, len(vazaram), F))
+        print("%s❌ %d etapa(s) passaram sem resposta.%s" % (R, len(vazaram), F))
         return 1
     print("%s✅ as 8 etapas reprovam sem resposta.%s" % (V, F))
     return 0
