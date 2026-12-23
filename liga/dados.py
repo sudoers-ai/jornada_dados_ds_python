@@ -62,12 +62,19 @@ def _ler_respostas():
 
 
 def responder(etapa, valor):
-    """Grava a SUA resposta de uma etapa (so voce grava isto; a conferencia le)."""
+    """Grava a SUA resposta de uma etapa (so voce grava isto; a conferencia le).
+
+    Com um campo ainda em None, nada e gravado: o que voce ja tinha fica como estava."""
+    faltam = [k for k, v in valor.items() if v is None]
+    if faltam:
+        print("⬜ Falta preencher na célula «Sua vez»: %s. Nada foi gravado." % ", ".join(faltam))
+        return
     tudo = _ler_respostas()
     tudo[str(etapa)] = valor
     os.makedirs(os.path.dirname(RESPOSTAS), exist_ok=True)
     with open(RESPOSTAS, "w", encoding="utf-8") as f:
-        json.dump(tudo, f, ensure_ascii=False, indent=2)
+        # numeros do NumPy e do pandas viram numero comum
+        json.dump(tudo, f, ensure_ascii=False, indent=2, default=lambda o: o.item())
         f.write("\n")
     print("%s✅ Resposta da etapa %s gravada.%s Confira com: make conferir e=%s"
           % (V, etapa, F, etapa))

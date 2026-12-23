@@ -42,8 +42,9 @@ qualquer máquina, a resposta certa é a mesma para todo mundo.
 
 1. **Cada etapa é um notebook guiado.** Ele explica, mostra o erro comum e constrói o
    certo. Você roda célula por célula.
-2. **Toda etapa termina com a sua resposta.** Na seção **🙋 Sua vez**, você calcula um
-   número e grava com `responder(N, ...)`.
+2. **Toda etapa termina com a sua resposta.** Na seção **🙋 Sua vez**, a célula vem com
+   `None`: você faz a conta, troca o `None` e a célula grava com `responder(N, ...)`.
+   Rodar o notebook sem preencher não aprova a etapa.
 3. **A conferência compara a sua resposta com a referência.** `make conferir e=N` diz,
    campo a campo, o que bate e o que não bate, com uma dica.
 4. **Dois comandos dizem onde você está.** `make status` mostra o resumo de cada etapa;

@@ -20,14 +20,15 @@ defeito. Esta etapa é sobre desconfiar do código que roda.
 
 1. Abra **`08_codigo_da_ia.ipynb`**.
 2. Leia o trecho sugerido pela IA e o defeito. O notebook cria `analise/sugestao_ia.py`
-   (já corrigido) e `analise/teste_sugestao_ia.py` (um teste com um devolvido caro que
-   pega o defeito) e roda o pytest.
+   (ainda com o defeito) e `analise/teste_sugestao_ia.py` (um teste com um devolvido caro
+   que pega o defeito) e roda o pytest. Na primeira vez o teste **falha**.
 3. Faça a seção **🙋 Sua vez** e rode `conferir(8)`.
 
 ## 🙋 Sua vez
 
-Com a função **corrigida**, grave o **ticket médio honesto** (pedidos aprovados, 2 casas)
-sobre os dados da Liga.
+Corrija o filtro dentro de `ticket_medio`, na célula que grava o módulo, e rode o teste
+até passar. Depois, com a função **corrigida**, grave o **ticket médio honesto** (pedidos
+aprovados, 2 casas) sobre os dados da Liga, trocando o `None` da última célula «Sua vez».
 
 ## ✔️ A prova
 

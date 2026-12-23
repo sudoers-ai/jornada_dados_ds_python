@@ -52,9 +52,12 @@ fc.round(2)
 Qual foi o **mês de maior faturamento** e **quanto** ele faturou? Grave os dois, com o mês no formato «AAAA-MM»
 (o valor arredondado a 2 casas). Os dois gráficos acima precisam estar salvos em
 `respostas/`.
+
+Troque cada `None` da célula abaixo pela sua conta e rode a célula para gravar.
 === code
-mes_maior_faturamento = str(fm.idxmax())
-faturamento_do_mes = round(float(fm.max()), 2)
+# Sua vez: ache o maior mês na série fm, a mesma que desenhou o primeiro gráfico
+mes_maior_faturamento = None  # texto no formato "AAAA-MM"
+faturamento_do_mes = None     # número, arredondado a 2 casas
 
 responder(5, {"mes_maior_faturamento": mes_maior_faturamento, "faturamento_do_mes": faturamento_do_mes})
 === code

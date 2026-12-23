@@ -29,20 +29,25 @@ len(aprovados)
 === md
 ## Somando com um laço
 
-O valor total dos pedidos aprovados: percorra a lista e some.
+Percorra uma lista e some. O exemplo soma o valor que voltou em pedidos **devolvidos**:
+repare na conversão para número e no filtro pelo status.
 === code
-total = 0.0
-for p in aprovados:
-    total += float(p["valor"])
-round(total, 2)
+total_devolvido = 0.0
+for p in pedidos:
+    if p["status"] == "devolvido":
+        total_devolvido += float(p["valor"])
+round(total_devolvido, 2)
 === md
 ## 🙋 Sua vez
 
 Responda, **com Python puro** (sem pandas): quantos pedidos existem no arquivo e
-qual é o valor total dos **aprovados** (arredondado a 2 casas). Grave a sua resposta.
+qual é o valor total dos **aprovados** (arredondado a 2 casas).
+
+Troque cada `None` da célula abaixo pela sua conta e rode a célula para gravar.
 === code
-n_pedidos = len(pedidos)
-valor_total_aprovado = round(sum(float(p["valor"]) for p in pedidos if p["status"] == "aprovado"), 2)
+# Sua vez: quantos pedidos há no arquivo e quanto somam os aprovados (Python puro, sem pandas)
+n_pedidos = None             # número inteiro
+valor_total_aprovado = None  # número, arredondado a 2 casas
 
 responder(1, {"n_pedidos": n_pedidos, "valor_total_aprovado": valor_total_aprovado})
 === code

@@ -10,12 +10,12 @@ import numpy as np
 from liga import pedidos as carregar_pedidos, responder, conferir
 
 ped = carregar_pedidos()
-valores = ped.loc[ped["status"] == "aprovado", "valor"].to_numpy()
-valores[:5], valores.shape
+todos = ped["valor"].to_numpy()     # o valor de TODOS os pedidos, de qualquer status
+todos[:5], todos.shape
 === md
 Com o vetor em mãos, as estatísticas saem sem percorrer nada:
 === code
-np.sum(valores), np.mean(valores), np.std(valores)
+np.sum(todos), np.mean(todos), np.std(todos)
 === md
 > `np.std` usa, por padrão, o desvio padrão **populacional** (`ddof=0`): a
 > raiz da média dos quadrados das diferenças. É o que vamos gravar.
@@ -23,10 +23,15 @@ np.sum(valores), np.mean(valores), np.std(valores)
 ## 🙋 Sua vez
 
 Grave o **valor médio** e o **desvio padrão** (populacional) dos pedidos aprovados,
-arredondados a 2 casas. Use NumPy, sem laço.
+arredondados a 2 casas. Use NumPy, sem laço. Atenção: o exemplo acima usou **todos**
+os pedidos; aqui o vetor é só o dos aprovados.
+
+Troque cada `None` da célula abaixo e rode a célula para gravar.
 === code
-media_aprovado = round(float(np.mean(valores)), 2)
-desvio_aprovado = round(float(np.std(valores, ddof=0)), 2)
+# Sua vez: monte o vetor dos aprovados e calcule com NumPy, sem laço
+valores = None          # o vetor (array) com o valor dos pedidos aprovados
+media_aprovado = None   # número, arredondado a 2 casas
+desvio_aprovado = None  # número, arredondado a 2 casas
 
 responder(2, {"media_aprovado": media_aprovado, "desvio_aprovado": desvio_aprovado})
 === code

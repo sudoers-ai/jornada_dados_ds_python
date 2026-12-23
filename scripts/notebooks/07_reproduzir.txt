@@ -32,7 +32,7 @@ from liga import pedidos as carregar_pedidos, responder, conferir
 from analise.analise import receita_por_mes
 
 fm = receita_por_mes(carregar_pedidos())
-fm
+fm.head(3)     # os três primeiros meses
 === md
 > **Fixar as versões e a semente** faz parte da reprodutibilidade: as bibliotecas
 > estão presas no `ferramentas/requirements.txt` e os dados vêm de um gerador com
@@ -42,8 +42,12 @@ fm
 
 Usando a sua função `receita_por_mes`, grave a **receita de julho** (`2026-07`).
 O arquivo `analise/analise.py` precisa existir.
+
+Troque o `None` da célula abaixo pela sua conta e rode a célula para gravar.
 === code
-receita_julho = round(float(fm.get("2026-07", 0.0)), 2)
+# Sua vez: pegue julho de 2026 no resultado da sua função (fm)
+receita_julho = None  # número, arredondado a 2 casas
+
 responder(7, {"receita_julho": receita_julho})
 === code
 conferir(7)

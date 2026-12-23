@@ -26,7 +26,8 @@ o que diz. Duas execuções limpas dão o mesmo resultado.
 ## 🙋 Sua vez
 
 Usando a sua função `receita_por_mes`, grave a **receita de julho** (`2026-07`). O arquivo
-`analise/analise.py` precisa existir.
+`analise/analise.py` precisa existir. No notebook, troque o `None` da célula «Sua vez» e
+rode a célula.
 
 ## ✔️ A prova
 

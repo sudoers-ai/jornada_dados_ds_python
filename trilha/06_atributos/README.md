@@ -20,13 +20,14 @@ e faz um modelo parecer ótimo no teste e falhar na vida real.
 
 1. Abra **`06_atributos.ipynb`**.
 2. Rode as seções: o jeito errado (conta tudo) e o jeito certo (só o que tem data
-   **anterior** ao pedido), lado a lado, para o pedido `3667`.
+   **anterior** ao pedido), lado a lado, para o pedido `1500`.
 3. Faça a seção **🙋 Sua vez** e rode `conferir(6)`.
 
 ## 🙋 Sua vez
 
 Grave, para o pedido `3667`, quantos pedidos o cliente já tinha feito **antes** deste
-(sem contar este nem os futuros).
+(sem contar este nem os futuros). É a mesma ideia do exemplo, agora com outro pedido: faça
+a conta na célula «Sua vez», troque o `None` e rode a célula.
 
 ## ✔️ A prova
 

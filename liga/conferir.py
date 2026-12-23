@@ -106,7 +106,9 @@ def examinar(etapa):
     got = resposta(etapa)
     if not isinstance(got, dict):
         erro("a etapa %d ainda nao foi respondida" % etapa,
-             "na secao \"Sua vez\" do notebook, calcule e grave com responder(%d, ...)" % etapa)
+             "falta preencher a célula «Sua vez» de notebooks/%s.ipynb: troque cada None pela sua conta"
+             % PASTA[etapa].split("/")[1],
+             "e rode a célula, que grava com responder(%d, ...)" % etapa)
         return linhas, pend
 
     for chave, valor_esp in esp.items():

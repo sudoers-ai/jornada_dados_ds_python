@@ -19,13 +19,14 @@ depois — e é o que garante que você entende o que o pandas faz "por baixo".
 
 1. Abra **`01_python_para_analisar.ipynb`** no JupyterLab.
 2. Rode as células na ordem, lendo o texto. Você lê `dados/pedidos.csv` com o módulo
-   `csv`, filtra os aprovados com uma função e soma com um laço.
+   `csv`, filtra os aprovados com uma função e soma com um laço o valor dos devolvidos.
 3. Faça a seção **🙋 Sua vez** e rode a célula `conferir(1)`.
 
 ## 🙋 Sua vez
 
 Responda, **só com Python** (sem pandas): quantos pedidos existem no arquivo e qual é o
-**valor total dos aprovados** (arredondado a 2 casas). Grave com `responder(1, {...})`.
+**valor total dos aprovados** (arredondado a 2 casas). No notebook, troque cada `None` da
+célula «Sua vez» pela sua conta e rode a célula, que grava com `responder(1, {...})`.
 
 ## ✔️ A prova
 

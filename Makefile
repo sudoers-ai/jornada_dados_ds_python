@@ -128,7 +128,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 notebooks:   ## (manutencao) gera notebooks/*.ipynb a partir de scripts/notebooks/*.txt
 	@$(NO_JUPYTER) python scripts/gerar_notebooks.py
 
-testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
+testar-trilha: ## (manutencao) roda os notebooks em ordem: sem a solucao, tem de reprovar
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
@@ -139,6 +139,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs: ## (manutencao) confere links, comandos, notebooks e a familia de imagens
 	@$(NO_JUPYTER) python tests/conferir_docs.py
 	@python3 tests/test_nao_mostra_esperado.py
+	@python3 tests/test_sua_vez.py
 	@python3 checar_familia.py .
 	@$(MAKE) --no-print-directory conferir-videos
 

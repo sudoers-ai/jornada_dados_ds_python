@@ -18,14 +18,15 @@ dentro do pandas.
 ## ▶️ Passo a passo
 
 1. Abra **`02_numpy.ipynb`**.
-2. Rode as células: você transforma a coluna `valor` num *array* do NumPy e calcula
-   soma, média e desvio padrão **sem nenhum laço**.
+2. Rode as células: você transforma a coluna `valor` de todos os pedidos num *array* do
+   NumPy e calcula soma, média e desvio padrão **sem nenhum laço**.
 3. Faça a seção **🙋 Sua vez** e rode `conferir(2)`.
 
 ## 🙋 Sua vez
 
 Grave o **valor médio** e o **desvio padrão populacional** (`np.std(..., ddof=0)`) dos
-pedidos aprovados, arredondados a 2 casas.
+pedidos aprovados, arredondados a 2 casas. No notebook, troque cada `None` da célula
+«Sua vez»: primeiro o vetor só dos aprovados, depois as duas contas.
 
 ## ✔️ A prova
 

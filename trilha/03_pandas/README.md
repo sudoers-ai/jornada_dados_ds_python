@@ -19,13 +19,14 @@ faturou? A UF está em `clientes` e o valor em `pedidos` — é preciso juntar a
 
 1. Abra **`03_pandas.ipynb`**.
 2. Rode as seções: filtrar os aprovados, `merge` com os clientes pela chave
-   `id_cliente` e `groupby` por UF somando o valor.
+   `id_cliente` e `groupby` por UF contando os pedidos.
 3. Faça a seção **🙋 Sua vez** e rode `conferir(3)`.
 
 ## 🙋 Sua vez
 
 Grave o **faturamento de SP** (aprovados, 2 casas) e **quantos clientes são de MG**
-(conte clientes, não pedidos).
+(conte clientes, não pedidos). No notebook, troque cada `None` da célula «Sua vez» pela
+sua conta e rode a célula.
 
 ## ✔️ A prova
 

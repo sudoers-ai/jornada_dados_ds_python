@@ -44,15 +44,19 @@ categoria e mês:
 apr = limpo[limpo["status"] == "aprovado"].copy()
 apr["mes"] = apr["data"].dt.strftime("%Y-%m")
 tabela = apr.pivot_table(index="categoria", columns="mes", values="valor", aggfunc="sum", fill_value=0).round(2)
-tabela.loc["Eletronicos"]
+tabela.loc["Livros"]     # uma categoria de exemplo, mês a mês
 === md
 ## 🙋 Sua vez
 
 Depois de limpar, grave quantos pedidos existem **sem as duplicatas** e o
 **faturamento de Eletrônicos** (aprovados, arredondado a 2 casas).
+
+Troque cada `None` da célula abaixo pela sua conta e rode a célula para gravar. Na
+tabela, a categoria está escrita `Eletronicos`, sem acento.
 === code
-n_sem_duplicatas = int(len(limpo))
-faturamento_eletronicos = round(float(apr.loc[apr["categoria"] == "Eletronicos", "valor"].sum()), 2)
+# Sua vez: conte os pedidos da tabela limpa e some os aprovados de Eletronicos
+n_sem_duplicatas = None         # número inteiro
+faturamento_eletronicos = None  # número, arredondado a 2 casas
 
 responder(4, {"n_sem_duplicatas": n_sem_duplicatas, "faturamento_eletronicos": faturamento_eletronicos})
 === code
