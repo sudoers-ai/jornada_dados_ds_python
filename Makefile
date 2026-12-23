@@ -141,6 +141,7 @@ testar-docs: ## (manutencao) confere links, comandos, notebooks e a familia de i
 	@python3 tests/test_nao_mostra_esperado.py
 	@python3 tests/test_sua_vez.py
 	@python3 checar_familia.py .
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (respostas/, analise/, chamados/ e cenarios_dados/) para testar do zero.
